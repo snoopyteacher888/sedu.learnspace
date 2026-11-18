@@ -33,6 +33,10 @@
     .hero p b { color: var(--ink); }
 
     .group-title { margin: 28px 4px 12px; font-size: 1.05em; color: var(--ink-soft); display: flex; align-items: center; gap: 10px; }
+    .links { margin: 12px 0 28px; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .link-row a { padding: 10px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: inherit; text-decoration: none; font-weight: 600; }
+    .link-row a:hover { border-color: var(--brand); }
     .group-title::after { content: ""; flex: 1; height: 2px; background: var(--line); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
     .card { position: relative; min-height: 150px; border-radius: var(--radius); border: 3px solid var(--c); background: var(--surface);
@@ -112,6 +116,17 @@
       </div>
     </header>
     <div id="groups"></div>
+    <!-- 首頁最下方的常用連結（老師要求）：三個版本的出版社、國語生字練習、教育部筆順學習網 -->
+    <footer class="links">
+      <div class="group-title">🔗 常用連結</div>
+      <div class="link-row">
+        <a href="https://www.hle.com.tw/" target="_blank" rel="noopener">翰林出版</a>
+        <a href="https://www.nani.com.tw/" target="_blank" rel="noopener">南一書局</a>
+        <a href="https://www.knsh.com.tw/" target="_blank" rel="noopener">康軒文教</a>
+        <a href="https://gsyan888.github.io/html5_fun/html5_stroke_parts/html5_stroke_parts.html" target="_blank" rel="noopener">國語生字練習</a>
+        <a href="https://stroke-order.learningweb.moe.edu.tw/phoneticWrite.jsp" target="_blank" rel="noopener">教育部國字標準字體筆順學習網</a>
+      </div>
+    </footer>
   </main>
 
   <!-- 第一次進來先選：手機版或網頁版（國語、數學都會照這個設定） -->
