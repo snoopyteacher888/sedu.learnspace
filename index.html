@@ -27,6 +27,12 @@
     .home { min-height: 100%; max-width: 1080px; margin: 0 auto; padding: clamp(24px, 6vh, 64px) 16px 48px; }
     .hero { text-align: center; margin-bottom: clamp(24px, 5vh, 44px); }
     .hero .logo { font-size: clamp(48px, 9vw, 76px); line-height: 1; }
+    .logo-img { width: clamp(64px, 11vw, 96px); height: auto; display: block; margin: 0 auto; }
+    .chooser-img { width: 76px; height: 76px; display: block; margin: 0 auto; }
+    .ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; margin-right: .3em; }
+    .say .ico { margin: 0; width: 1.25em; height: 1.25em; vertical-align: middle; }
+    .card .ic .ico, .choice .ic .ico, .empty .ic .ico { width: 1.5em; height: 1.5em; margin: 0; vertical-align: 0; }
+    .group-title .ico { width: 1.5em; height: 1.5em; margin: 0; }
     .hero h1 { margin: 12px 0 4px; font-size: clamp(30px, 5.4vw, 52px); letter-spacing: .04em; }
     .hero h1 .brand { color: var(--brand); }
     .hero p { margin: 0; font-size: clamp(20px, 3vw, 30px); color: var(--ink-soft); }
@@ -105,20 +111,20 @@
 <body>
   <main class="home" id="home">
     <header class="hero">
-      <div class="logo" aria-hidden="true">🎡</div>
+      <div class="logo" aria-hidden="true"><img class="logo-img" src="assets/icons/castle.svg" alt=""></div>
       <h1><span class="brand">四德學輔班</span>學習樂園</h1>
-      <p>歡迎進入！<b>今天要學什麼呢？</b><button class="say" type="button" data-say="四德，學輔班，學習樂園。歡迎進入！今天要學什麼呢？" aria-label="念出來">🔊</button></p>
+      <p>歡迎進入！<b>今天要學什麼呢？</b><button class="say" type="button" data-say="四德，學輔班，學習樂園。歡迎進入！今天要學什麼呢？" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></p>
       <div class="dev-bar">
         <div class="dev-switch" role="group" aria-label="手機版或網頁版">
-          <button type="button" data-dev="phone">📱 手機版</button><button type="button" data-dev="web">💻 網頁版</button>
+          <button type="button" data-dev="phone"><img class="ico" src="assets/icons/phone.svg" alt="">手機版</button><button type="button" data-dev="web"><img class="ico" src="assets/icons/laptop.svg" alt="">網頁版</button>
         </div>
-        <button class="say" type="button" data-say="現在是這個版本。用手機，按手機版；用平板或電腦，按網頁版。" aria-label="念出來">🔊</button>
+        <button class="say" type="button" data-say="現在是這個版本。用手機，按手機版；用平板或電腦，按網頁版。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button>
       </div>
     </header>
     <div id="groups"></div>
     <!-- 首頁最下方的常用連結（老師要求）：三個版本的出版社、國語生字練習、教育部筆順學習網、教育部國語辭典簡編本（老師要求改名「資料來源」） -->
     <footer class="links">
-      <div class="group-title">📚 資料來源</div>
+      <div class="group-title"><img class="ico" src="assets/icons/g-source.svg" alt="">資料來源</div>
       <div class="link-row">
         <a href="https://www.hle.com.tw/" target="_blank" rel="noopener">翰林出版</a>
         <a href="https://www.nani.com.tw/" target="_blank" rel="noopener">南一書局</a>
@@ -133,21 +139,21 @@
   <!-- 第一次進來先選：手機版或網頁版（國語、數學都會照這個設定） -->
   <div class="chooser" id="chooser" hidden>
     <div class="chooser-box">
-      <div style="font-size:56px" aria-hidden="true">🎡</div>
-      <h2>你用什麼來上學習樂園？<button class="say" type="button" data-say="你用什麼來上學習樂園？用手機，就按手機版。用平板或電腦，就按網頁版。" aria-label="念出來">🔊</button></h2>
+      <div aria-hidden="true"><img class="chooser-img" src="assets/icons/balloon.svg" alt=""></div>
+      <h2>你用什麼來上學習樂園？<button class="say" type="button" data-say="你用什麼來上學習樂園？用手機，就按手機版。用平板或電腦，就按網頁版。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h2>
       <p>選好之後，國語和數學都會變成適合的畫面；之後也可以再換。</p>
       <div class="choices">
-        <div class="choice-cell"><button class="say" type="button" data-say="手機版。用手機玩，畫面是直的。" aria-label="念出來">🔊</button>
-          <button class="choice" type="button" data-pick="phone"><span class="ic">📱</span><b>手機版</b><small>用手機玩，畫面是直的</small></button></div>
-        <div class="choice-cell"><button class="say" type="button" data-say="網頁版。用平板或電腦玩，可以用鍵盤。" aria-label="念出來">🔊</button>
-          <button class="choice" type="button" data-pick="web"><span class="ic">💻</span><b>網頁版</b><small>用平板或電腦玩，可以用鍵盤</small></button></div>
+        <div class="choice-cell"><button class="say" type="button" data-say="手機版。用手機玩，畫面是直的。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button>
+          <button class="choice" type="button" data-pick="phone"><span class="ic"><img class="ico" src="assets/icons/phone.svg" alt=""></span><b>手機版</b><small>用手機玩，畫面是直的</small></button></div>
+        <div class="choice-cell"><button class="say" type="button" data-say="網頁版。用平板或電腦玩，可以用鍵盤。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button>
+          <button class="choice" type="button" data-pick="web"><span class="ic"><img class="ico" src="assets/icons/laptop.svg" alt=""></span><b>網頁版</b><small>用平板或電腦玩，可以用鍵盤</small></button></div>
       </div>
     </div>
   </div>
 
   <section class="view" id="view" hidden>
     <div class="bar">
-      <button class="home-btn" id="home-btn" type="button">🏠 回學習樂園</button>
+      <button class="home-btn" id="home-btn" type="button"><img class="ico" src="assets/icons/castle.svg" alt="">回學習樂園</button>
       <div class="title" id="view-title"></div>
     </div>
     <iframe class="frame" id="frame" title="" allow="microphone; autoplay; fullscreen" hidden></iframe>
@@ -167,21 +173,21 @@
      *   color：卡片的顏色
      */
     var GROUPS = [
-      { title: '📖 國語', items: [
-        { id: 'mandarin-2a', name: '二年級國語', ic: '📕', color: '#E07A2E', sub: '翰林版 二上', url: '../hanlin-mandarin-2a/' },
-        { id: 'mandarin-3a', name: '三年級國語', ic: '📗', color: '#E07A2E', sub: '翰林版 三上', url: '../hanlin-mandarin-3a/' },
-        { id: 'mandarin-4a', name: '四年級國語', ic: '📘', color: '#E07A2E', sub: '康軒版 四上', url: '../kangxuan-mandarin-4a/' },
-        { id: 'mandarin-5a', name: '五年級國語', ic: '📙', color: '#E07A2E', sub: '康軒版 五上', url: '../kangxuan-mandarin-5a/' },
-        { id: 'mandarin-6a', name: '六年級國語', ic: '📓', color: '#E07A2E', sub: '康軒版 六上', url: '../kangxuan-mandarin-6a/' }
+      { title: '國語', gic: 'g-mandarin', items: [
+        { id: 'mandarin-2a', name: '二年級國語', ic: 'book2', color: '#E07A2E', sub: '翰林版 二上', url: '../hanlin-mandarin-2a/' },
+        { id: 'mandarin-3a', name: '三年級國語', ic: 'book3', color: '#E07A2E', sub: '翰林版 三上', url: '../hanlin-mandarin-3a/' },
+        { id: 'mandarin-4a', name: '四年級國語', ic: 'book4', color: '#E07A2E', sub: '康軒版 四上', url: '../kangxuan-mandarin-4a/' },
+        { id: 'mandarin-5a', name: '五年級國語', ic: 'book5', color: '#E07A2E', sub: '康軒版 五上', url: '../kangxuan-mandarin-5a/' },
+        { id: 'mandarin-6a', name: '六年級國語', ic: 'book6', color: '#E07A2E', sub: '康軒版 六上', url: '../kangxuan-mandarin-6a/' }
       ] },
-      { title: '🔢 數學', items: [
-        { id: 'math-3', name: '三年級數學', ic: '🧮', color: '#2A63A8', sub: '南一版 三上', url: '../nani-math-3/' },
-        { id: 'math-4', name: '四年級數學', ic: '📏', color: '#2A63A8', sub: '翰林版 四上', url: '../hanlin-math-4/' },
-        { id: 'math-5', name: '五年級數學', ic: '📐', color: '#2A63A8', sub: '翰林版 五上', url: '../hanlin-math-5/' },
-        { id: 'math-6', name: '六年級數學', ic: '📊', color: '#2A63A8', sub: '翰林版 六上', url: '../hanlin-math-6/' }
+      { title: '數學', gic: 'g-math', items: [
+        { id: 'math-3', name: '三年級數學', ic: 'abacus', color: '#2A63A8', sub: '南一版 三上', url: '../nani-math-3/' },
+        { id: 'math-4', name: '四年級數學', ic: 'ruler', color: '#2A63A8', sub: '翰林版 四上', url: '../hanlin-math-4/' },
+        { id: 'math-5', name: '五年級數學', ic: 'triangle', color: '#2A63A8', sub: '翰林版 五上', url: '../hanlin-math-5/' },
+        { id: 'math-6', name: '六年級數學', ic: 'chart', color: '#2A63A8', sub: '翰林版 六上', url: '../hanlin-math-6/' }
       ] },
-      { title: '🤝 社會技巧', items: [
-        { id: 'social-skills', name: '社會技巧', ic: '🚦', color: '#2D8A57', sub: '和喬治一起練習相處', url: 'social-skills/' }
+      { title: '社會技巧', gic: 'g-social', items: [
+        { id: 'social-skills', name: '社會技巧', ic: 'traffic', color: '#2D8A57', sub: '和喬治一起練習相處', url: 'social-skills/' }
       ] }
     ];
 
@@ -192,15 +198,17 @@
       var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
       return 'rgba(' + r + ',' + g + ',' + b + ',.28)';
     }
+    /* 圖示都是自己畫的 SVG（老師要求：表情符號各家長得不一樣，換成每台都一樣的圖） */
+    function icon(n) { return n ? '<img class="ico" src="assets/icons/' + n + '.svg" alt="">' : ''; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     document.getElementById('groups').innerHTML = GROUPS.map(function (g) {
-      return '<h2 class="group-title">' + esc(g.title) + '</h2><div class="grid">' + g.items.map(function (s) {
+      return '<h2 class="group-title">' + icon(g.gic) + esc(g.title) + '</h2><div class="grid">' + g.items.map(function (s) {
         return '<div class="cell"><a class="card' + (s.url ? '' : ' soon') + '" href="#/' + s.id + '" style="--c:' + s.color + ';--c-soft:' + soft(s.color) + '">' +
           (s.url ? '' : '<span class="tag">準備中</span>') +
-          '<span class="ic" aria-hidden="true">' + s.ic + '</span><span class="name">' + esc(s.name) + '</span>' +
+          '<span class="ic" aria-hidden="true">' + icon(s.ic) + '</span><span class="name">' + esc(s.name) + '</span>' +
           (s.sub ? '<span class="sub">' + esc(s.sub) + '</span>' : '') + '</a>' +
-          '<button class="say" type="button" data-say="' + esc(s.name + (s.url ? '' : '，準備中')) + '" aria-label="念出來">🔊</button></div>';
+          '<button class="say" type="button" data-say="' + esc(s.name + (s.url ? '' : '，準備中')) + '" aria-label="念出來"><img class=\"ico\" src=\"assets/icons/speaker.svg\" alt=\"\"></button></div>';
       }).join('') + '</div>';
     }).join('');
 
@@ -236,7 +244,7 @@
       }
       home.hidden = true; view.hidden = false;
       view.style.setProperty('--c', s.color);
-      document.getElementById('view-title').innerHTML = '<span aria-hidden="true">' + s.ic + '</span>' + esc(s.name);
+      document.getElementById('view-title').innerHTML = '<span aria-hidden="true">' + icon(s.ic) + '</span>' + esc(s.name);
       document.title = s.name + '｜四德學輔班學習樂園';
       if (s.url) {
         empty.hidden = true; frame.hidden = false; frame.title = s.name;
@@ -244,7 +252,7 @@
         if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
       } else {
         frame.hidden = true; frame.removeAttribute('src'); empty.hidden = false;
-        document.getElementById('empty-ic').textContent = s.ic;
+        document.getElementById('empty-ic').innerHTML = icon(s.ic);
         document.getElementById('empty-name').textContent = s.name;
       }
     }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- 馬戲團帳篷 -->
+<path d="M60 8 V22" stroke="#2B2A28" stroke-width="3"/><path d="M60 8 L78 13 L60 18Z" fill="#F7B955"/>
+<path d="M60 22 L12 62 H108 Z" fill="#fff" stroke="#B85E1C" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 22 L28 62 H44 Z M60 22 L60 62 H76 Z M60 22 L92 62 H108 Z" fill="#E07A2E"/>
+<path d="M12 62 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0" fill="#F7B955" stroke="#B85E1C" stroke-width="3"/>
+<rect x="18" y="66" width="84" height="40" fill="#FFF3E6" stroke="#B85E1C" stroke-width="3"/>
+<path d="M30 66 V106 M90 66 V106" stroke="#F28B82" stroke-width="6"/>
+<path d="M48 106 V84 Q60 70 72 84 V106 Z" fill="#2B2A28"/></svg>

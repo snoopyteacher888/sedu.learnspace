@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- 雲霄飛車 -->
+<path d="M6 96 C24 96 26 30 44 30 C62 30 58 80 74 80 C90 80 92 44 114 44" fill="none" stroke="#E07A2E" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#F0B987" stroke-width="3"><path d="M24 70V108M44 32V108M62 62V108M80 78V108M100 50V108"/></g>
+<g transform="rotate(-38 30 50)"><rect x="18" y="44" width="26" height="14" rx="5" fill="#F28B82" stroke="#2B2A28" stroke-width="2.5"/><circle cx="31" cy="40" r="5" fill="#FFE2C6" stroke="#2B2A28" stroke-width="2"/></g>
+<rect x="6" y="106" width="108" height="6" rx="3" fill="#B85E1C"/>
+<path d="M92 18 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#F7B955"/></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- 簡單可愛摩天輪 -->
+<path d="M60 58 L40 108 M60 58 L80 108" stroke="#B85E1C" stroke-width="5" stroke-linecap="round"/>
+<circle cx="60" cy="58" r="40" fill="none" stroke="#E07A2E" stroke-width="5"/>
+<g stroke="#F0B987" stroke-width="2.5"><path d="M60 18V98M20 58H100M32 30L88 86M88 30L32 86"/></g>
+<circle cx="60" cy="58" r="7" fill="#F7B955" stroke="#E07A2E" stroke-width="3"/>
+<g stroke="#2B2A28" stroke-width="2"><rect x="53" y="10" width="14" height="12" rx="4" fill="#F28B82"/><rect x="93" y="51" width="14" height="12" rx="4" fill="#7FB8E8"/><rect x="53" y="92" width="14" height="12" rx="4" fill="#8ED38F"/><rect x="13" y="51" width="14" height="12" rx="4" fill="#F7B955"/>
+<rect x="81" y="23" width="12" height="11" rx="4" fill="#C9A0DC"/><rect x="27" y="23" width="12" height="11" rx="4" fill="#8ED38F"/><rect x="81" y="80" width="12" height="11" rx="4" fill="#F7B955"/><rect x="27" y="80" width="12" height="11" rx="4" fill="#F28B82"/></g>
+<path d="M28 110 H92" stroke="#B85E1C" stroke-width="5" stroke-linecap="round"/></svg>
