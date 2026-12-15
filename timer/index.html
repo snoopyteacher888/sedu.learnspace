@@ -33,8 +33,17 @@
     font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); margin: 6px 0 10px; }
   .board.warn .clock { color: var(--warn); }
   .board.last .clock { color: var(--end); }
-  .bar { height: 22px; border-radius: 999px; background: #EEE8DC; overflow: hidden; margin: 0 auto; max-width: 900px; }
+  .track { position: relative; margin: 0 auto; max-width: 900px; padding: 78px 44px 0 0; }
+  .bar { height: 22px; border-radius: 999px; background: #EEE8DC; overflow: hidden; display: flex; justify-content: flex-end; }
   .bar i { display: block; height: 100%; width: 100%; background: var(--ok); border-radius: 999px; transition: width .9s linear, background .5s; }
+  .dino { position: absolute; bottom: 14px; left: 0; width: 92px; margin-left: -46px; transition: left .9s linear; z-index: 1; }
+  .dino svg { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+  .run .dino svg { animation: walk .5s ease-in-out infinite alternate; }
+  .run .dino .leg1 { animation: leg .5s ease-in-out infinite alternate; }
+  .run .dino .leg2 { animation: leg .5s ease-in-out infinite alternate-reverse; }
+  @keyframes walk { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6px) rotate(2deg); } }
+  @keyframes leg { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+  .flag { position: absolute; right: 0; bottom: 6px; font-size: 40px; line-height: 1; }
   .board.warn .bar i { background: var(--warn); }
   .board.last .bar i { background: var(--end); }
   .info { margin-top: 12px; font-size: clamp(18px, 2.6vw, 28px); color: var(--ink-soft); min-height: 1.4em; }
@@ -82,7 +91,21 @@
   <section class="board" id="board">
     <div class="subj-name" id="sname">請選科目</div>
     <div class="clock" id="clock">40:00</div>
-    <div class="bar"><i id="bar"></i></div>
+    <div class="track" id="track"><div class="dino" id="dino" aria-hidden="true"><svg viewBox="0 0 120 100">
+      <path d="M22 60 Q4 58 2 44 Q14 54 30 50 Z" fill="#7CC67E"/>
+      <g class="leg1"><rect x="38" y="70" width="13" height="22" rx="6" fill="#5FAF62"/></g>
+      <g class="leg2"><rect x="62" y="70" width="13" height="22" rx="6" fill="#5FAF62"/></g>
+      <ellipse cx="56" cy="60" rx="34" ry="22" fill="#7CC67E"/>
+      <ellipse cx="58" cy="66" rx="20" ry="12" fill="#F4E9C8"/>
+      <path d="M36 42 l6-10 6 9 M50 38 l6-11 6 10 M64 39 l6-10 5 10" fill="#F7B955" stroke="#F7B955" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="74" y="22" width="16" height="34" rx="8" fill="#7CC67E"/>
+      <ellipse cx="94" cy="24" rx="22" ry="17" fill="#7CC67E"/>
+      <circle cx="100" cy="20" r="5" fill="#2B2A28"/><circle cx="101.6" cy="18.4" r="1.7" fill="#fff"/>
+      <ellipse cx="96" cy="30" rx="4" ry="2.6" fill="#F28B82" opacity=".75"/>
+      <path d="M106 30 q5 4 9 0" stroke="#2B2A28" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M84 56 q8 4 12 -2" stroke="#5FAF62" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg></div><span class="flag" aria-hidden="true">🏁</span>
+    <div class="bar"><i id="bar"></i></div></div>
     <div class="info" id="info">考試時間 40 分鐘</div>
   </section>
 
@@ -166,7 +189,10 @@
     $('board').style.setProperty('--sc', s ? s.c : '');
     $('sname').textContent = s ? s.n + '　定期評量' : '請選科目';
     $('clock').textContent = mmss(r);
-    $('bar').style.width = Math.max(0, r / st.total * 100) + '%';
+    var pct = Math.max(0, Math.min(100, r / st.total * 100));
+    $('bar').style.width = pct + '%';
+    $('dino').style.left = 'calc((100% - 44px) * ' + ((100 - pct) / 100) + ')';
+    $('track').classList.toggle('run', running());
     $('board').classList.toggle('warn', r <= 5 * 60000 && r > 60000);
     $('board').classList.toggle('last', r <= 60000);
     $('ext').classList.toggle('show', !!(s && s.ext));
