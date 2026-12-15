@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>考試計時器</title>
+<link rel="stylesheet" href="../fonts/twkai/twkai.css">
+<style>
+  :root {
+    --bg: #F8F6F0; --surface: #FFFFFF; --ink: #2B2A28; --ink-soft: #6B6760; --line: #E4DCCB;
+    --c: #2A63A8; --ok: #2D8A57; --warn: #E07A2E; --end: #D0453B;
+    --font: "TW-Kai", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  body { display: flex; flex-direction: column; align-items: center; padding: 16px 16px 24px; gap: 14px; }
+  button { font-family: inherit; cursor: pointer; }
+  .top { width: 100%; max-width: 1100px; display: flex; align-items: center; gap: 12px; }
+  .top h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); flex: 1; }
+  .now { font-size: clamp(18px, 2.4vw, 26px); color: var(--ink-soft); }
+  .fs { border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 18px; }
+
+  .subjects { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .subjects button { min-width: 120px; padding: 12px 22px; font-size: clamp(22px, 3vw, 32px); font-weight: 700; border-radius: 18px;
+    border: 3px solid var(--sc); background: var(--surface); color: var(--sc); box-shadow: 0 5px 0 var(--line); }
+  .subjects button.on { background: var(--sc); color: #fff; }
+  .subjects button:disabled:not(.on) { opacity: .35; cursor: not-allowed; }
+
+  .board { width: 100%; max-width: 1100px; background: var(--surface); border: 3px solid var(--sc, var(--c)); border-radius: 28px;
+    padding: 18px 20px 24px; text-align: center; box-shadow: 0 8px 0 var(--line); }
+  .subj-name { font-size: clamp(30px, 5vw, 56px); font-weight: 700; color: var(--sc, var(--c)); }
+  .clock { font-size: clamp(90px, 22vw, 260px); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+    font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); margin: 6px 0 10px; }
+  .board.warn .clock { color: var(--warn); }
+  .board.last .clock { color: var(--end); }
+  .bar { height: 22px; border-radius: 999px; background: #EEE8DC; overflow: hidden; margin: 0 auto; max-width: 900px; }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--ok); border-radius: 999px; transition: width .9s linear, background .5s; }
+  .board.warn .bar i { background: var(--warn); }
+  .board.last .bar i { background: var(--end); }
+  .info { margin-top: 12px; font-size: clamp(18px, 2.6vw, 28px); color: var(--ink-soft); min-height: 1.4em; }
+  .info b { color: var(--ink); }
+
+  .ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .big { font-size: clamp(22px, 3vw, 30px); font-weight: 700; padding: 14px 34px; border-radius: 18px; border: 0; color: #fff;
+    background: var(--ok); box-shadow: 0 5px 0 rgba(0,0,0,.18); min-width: 180px; }
+  .big.pause { background: var(--warn); }
+  .big.sec { background: var(--surface); color: var(--ink); border: 3px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+  .ext { display: none; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: #EEF3FA; border: 2px dashed #9DB6DA;
+    border-radius: 18px; padding: 10px 16px; font-size: clamp(18px, 2.4vw, 24px); }
+  .ext.show { display: flex; }
+  .ext button { font-size: inherit; font-weight: 700; padding: 8px 18px; border-radius: 14px; border: 3px solid var(--c); background: var(--surface); color: var(--c); }
+  .ext button.minus { border-color: var(--line); color: var(--ink-soft); }
+  .hint { font-size: 16px; color: var(--ink-soft); text-align: center; }
+
+  /* 時間到 */
+  .up { position: fixed; inset: 0; background: rgba(43, 42, 40, .55); display: none; align-items: center; justify-content: center; z-index: 9; padding: 16px; }
+  .up.show { display: flex; }
+  .up .box { position: relative; display: flex; align-items: flex-end; gap: 10px; }
+  .up img { width: min(42vw, 360px); animation: hop 1s ease-in-out infinite; transform-origin: 50% 100%; }
+  .bubble { background: #fff; border-radius: 30px; padding: 26px 34px; font-size: clamp(44px, 9vw, 110px); font-weight: 700; color: var(--end);
+    margin-bottom: 45%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.25); animation: pop .5s ease both; white-space: nowrap; }
+  .bubble::after { content: ""; position: absolute; left: -26px; bottom: 30px; border: 18px solid transparent; border-right: 30px solid #fff; }
+  .bubble small { display: block; font-size: .32em; color: var(--ink); margin-top: 6px; }
+  .up .close { position: absolute; right: 0; bottom: -70px; font-size: 24px; padding: 10px 28px; border-radius: 999px; border: 0; background: #fff; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-18px) rotate(3deg); } }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .confetti { position: fixed; top: -20px; width: 12px; height: 18px; border-radius: 3px; z-index: 8; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  @media (max-width: 600px) { .up .box { flex-direction: column; align-items: center; } .bubble { margin-bottom: 0; } .bubble::after { display: none; } }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>⏰ 考試計時器</h1>
+    <span class="now" id="now"></span>
+    <button class="fs" id="fs" type="button">⛶ 全螢幕</button>
+  </div>
+
+  <div class="subjects" id="subjects"></div>
+
+  <section class="board" id="board">
+    <div class="subj-name" id="sname">請選科目</div>
+    <div class="clock" id="clock">40:00</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="info" id="info">考試時間 40 分鐘</div>
+  </section>
+
+  <div class="ext" id="ext">數學延長時間：
+    <button type="button" data-add="5">＋5 分</button>
+    <button type="button" data-add="10">＋10 分</button>
+    <button type="button" data-add="20">＋20 分</button>
+    <button type="button" class="minus" data-add="-5">－5 分</button>
+  </div>
+
+  <div class="ctrl">
+    <button class="big" id="go" type="button">▶ 開始</button>
+    <button class="big sec" id="reset" type="button">↺ 重來</button>
+  </div>
+  <p class="hint">剩 5 分鐘會變橘色並提醒，剩 1 分鐘變紅色。重新整理網頁不會中斷計時。</p>
+
+  <div class="up" id="up" role="dialog" aria-label="時間到">
+    <div class="box">
+      <img src="george.webp" alt="喬治">
+      <div class="bubble">時間到！<small>請放下筆 ✏️</small></div>
+      <button class="close" id="close" type="button">知道了</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var SUBJ = [
+    { n: '國語', c: '#E07A2E' }, { n: '數學', c: '#2A63A8', ext: 1 }, { n: '自然', c: '#2D8A57' },
+    { n: '社會', c: '#9A6B3F' }, { n: '英文', c: '#8A4FB5' }
+  ];
+  var BASE = 40 * 60 * 1000, KEY = 'exam-timer';
+  // st: subject index, total(ms), endAt(ms timestamp, running), left(ms, paused), startAt, warned, done
+  var st = load() || fresh(-1);
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fresh(i) { return { s: i, total: BASE, left: BASE, endAt: 0, startAt: 0, warned: 0, done: 0 }; }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function running() { return !!st.endAt; }
+  function remain() { return running() ? st.endAt - Date.now() : st.left; }
+  function hm(t) { var d = new Date(t); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+
+  $('subjects').innerHTML = SUBJ.map(function (s, i) { return '<button type="button" data-i="' + i + '" style="--sc:' + s.c + '">' + s.n + '</button>'; }).join('');
+  $('subjects').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b || running()) return;
+    st = fresh(+b.dataset.i); save(); draw();
+  };
+  $('go').onclick = function () {
+    unlock();
+    if (st.s < 0) { $('sname').textContent = '請先選科目 👆'; return; }
+    if (st.done) return;
+    if (running()) { st.left = remain(); st.endAt = 0; }
+    else { if (!st.startAt) st.startAt = Date.now(); st.endAt = Date.now() + st.left; }
+    save(); draw();
+  };
+  $('reset').onclick = function () {
+    if ((running() || st.left !== st.total) && !st.done && !confirm('確定要重來嗎？')) return;
+    st = fresh(st.s); save(); hideUp(); draw();
+  };
+  $('ext').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var add = +b.dataset.add * 60000;
+    if (add < 0 && remain() + add < 60000) return;
+    st.total += add;
+    if (running()) st.endAt += add;
+    else if (st.done) { st.done = 0; st.endAt = Date.now() + add; hideUp(); }
+    else st.left += add;
+    if (remain() > 5 * 60000) st.warned = 0;
+    save(); draw();
+  };
+  $('close').onclick = hideUp;
+  $('fs').onclick = function () {
+    var d = document;
+    if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function () {});
+  };
+
+  function draw() {
+    var s = SUBJ[st.s], r = remain();
+    document.querySelectorAll('#subjects button').forEach(function (b, i) { b.classList.toggle('on', i === st.s); b.disabled = running(); });
+    $('board').style.setProperty('--sc', s ? s.c : '');
+    $('sname').textContent = s ? s.n + '　定期評量' : '請選科目';
+    $('clock').textContent = mmss(r);
+    $('bar').style.width = Math.max(0, r / st.total * 100) + '%';
+    $('board').classList.toggle('warn', r <= 5 * 60000 && r > 60000);
+    $('board').classList.toggle('last', r <= 60000);
+    $('ext').classList.toggle('show', !!(s && s.ext));
+    var go = $('go');
+    go.textContent = running() ? '⏸ 暫停' : (st.startAt && !st.done ? '▶ 繼續' : '▶ 開始');
+    go.classList.toggle('pause', running());
+    var extra = Math.round((st.total - BASE) / 60000);
+    var info = '考試時間 ' + Math.round(st.total / 60000) + ' 分鐘' + (extra ? '（延長 ' + extra + ' 分）' : '');
+    if (running()) info = '開始 <b>' + hm(st.startAt) + '</b>　→　結束 <b>' + hm(st.endAt) + '</b>' + (extra ? '（已延長 ' + extra + ' 分）' : '');
+    else if (st.done) info = '<b>時間到了</b>';
+    else if (st.startAt) info = '<b>暫停中</b>　' + info;
+    $('info').innerHTML = info;
+  }
+
+  function tick() {
+    var d = new Date();
+    $('now').textContent = '現在 ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+    if (running()) {
+      var r = remain();
+      if (r <= 5 * 60000 && r > 4 * 60000 && !st.warned && st.total > 5 * 60000) { st.warned = 1; save(); five(); }
+      if (r <= 0) { st.endAt = 0; st.left = 0; st.done = 1; save(); timeUp(); }
+    }
+    draw();
+  }
+
+  /* 聲音 */
+  var ac;
+  function unlock() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} }
+  function chime(n) {
+    if (!ac) return;
+    var notes = [784, 659, 523, 784, 659, 523].slice(0, n);
+    notes.forEach(function (f, i) {
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .32;
+      o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+      o.start(t); o.stop(t + 1);
+    });
+  }
+  function voice(file, text, delay) {
+    setTimeout(function () {
+      var a = new Audio(file);
+      a.play().catch(function () { tts(text); });
+      a.onerror = function () { tts(text); };
+    }, delay);
+  }
+  function tts(text) {
+    if (!window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'zh-TW'; u.rate = .9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function five() { chime(3); voice('five.mp3', '還有五分鐘。', 1100); }
+  function timeUp() {
+    $('up').classList.add('show');
+    chime(6); voice('timeup.mp3', '時間到！請放下筆。', 2000);
+    var cs = ['#F28B82', '#F7B955', '#6CBF6F', '#7FB3E8', '#C59BE0'];
+    for (var i = 0; i < 60; i++) {
+      var p = document.createElement('i'); p.className = 'confetti';
+      p.style.left = Math.random() * 100 + 'vw'; p.style.background = cs[i % 5];
+      p.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'; p.style.animationDelay = Math.random() * 1.2 + 's';
+      document.body.appendChild(p); setTimeout(p.remove.bind(p), 6500);
+    }
+  }
+  function hideUp() { $('up').classList.remove('show'); }
+
+  document.addEventListener('pointerdown', unlock, { once: true });
+  if (st.done) $('up').classList.add('show');
+  draw(); tick(); setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>
