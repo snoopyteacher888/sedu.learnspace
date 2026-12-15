@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>和喬治一起練習相處</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../fonts/twkai/twkai.css">
   <style>
     :root {
       /* 共用色彩：奶油米色、鼠尾草綠、柔和天空藍、木質棕、暖黃色；磚紅／橘色只當重點色 */
       --bg: #5f9ea0; --surface: #FBF7EE; --ink: #4A3B33; --ink-soft: #7A6A60; --line: #E2D6C3; --muted: #EFE7DA;
       --red: #C0634D; --red-soft: #F6E3DC; --yellow: #C99A3E; --yellow-soft: #F8EED6; --green: #5F8466; --green-soft: #E2ECDF; --teal: #AFEEEE; --teal-ink: #1F5F5F;
       --brand: #C47A4E; --radius: 18px; --tap: 50px;
-      --font: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font: "TW-Kai", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
@@ -1109,7 +1108,7 @@ function woodSign(x, y, w, text, hang) {
     (hang ? '<path d="M' + (w * .2) + ',0 L' + (w * .3) + ',' + (-hang) + ' M' + (w * .8) + ',0 L' + (w * .7) + ',' + (-hang) + '" stroke="#8A6142" stroke-width="1.4"/>' : '') +
     '<rect width="' + w + '" height="34" rx="5" fill="#C99A68" stroke="#8A6142" stroke-width="1.6"/>' +
     '<path d="M6,10 H' + (w - 8) + ' M10,22 H' + (w - 14) + '" stroke="#B4834F" stroke-width="1.2" opacity=".6"/>' +
-    '<text x="' + (w / 2) + '" y="23.5" text-anchor="middle" font-size="18" font-family="LXGW WenKai TC, sans-serif" fill="#FBF3E2">' + text + '</text></g></g>';
+    '<text x="' + (w / 2) + '" y="23.5" text-anchor="middle" font-size="18" font-family="TW-Kai, sans-serif" fill="#FBF3E2">' + text + '</text></g></g>';
 }
 
 /* ---------- 四種場景：每種分成 背景(bg)、中景(mid)、前景(fg)、光線(light) ---------- */
@@ -1148,7 +1147,7 @@ var BGS = {
         '<rect x="226" y="34" width="348" height="156" rx="6" fill="#B98B5E" stroke="#8A6142" stroke-width="1.6"/>' +
         '<rect x="236" y="44" width="328" height="136" rx="3" fill="url(#g-board)"/>' +
         '<g stroke="#F1EFE4" opacity=".08" stroke-width="10"><path d="M260,80 Q330,70 380,96"/><path d="M420,150 Q480,140 540,160"/></g>' +
-        '<text x="400" y="122" text-anchor="middle" font-size="30" font-family="LXGW WenKai TC, sans-serif" fill="#F1EFE4" opacity=".92">' + label + '</text>' +
+        '<text x="400" y="122" text-anchor="middle" font-size="30" font-family="TW-Kai, sans-serif" fill="#F1EFE4" opacity=".92">' + label + '</text>' +
         '<g stroke="#F1EFE4" stroke-width="1.6" fill="none" opacity=".7"><circle cx="530" cy="70" r="9"/><path d="M530,52 V57 M530,83 V88 M512,70 H517 M543,70 H548"/></g>' +
         '<rect x="246" y="186" width="308" height="6" rx="2" fill="#A47A50"/><rect x="290" y="181" width="22" height="5" rx="2" fill="#F4F0E4"/><rect x="330" y="181" width="14" height="5" rx="2" fill="#F2D48A"/>' +
         '<g transform="translate(680,70)"><circle r="27" fill="#FBF7EE" stroke="#A7835C" stroke-width="4"/><path d="M0,0 V-16 M0,0 L11,6" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/><circle r="2" fill="' + INK + '"/></g>' +
@@ -1467,7 +1466,7 @@ function nameTag(p) {
   if (!p.name) return '';
   var w = p.name.length * 15 + 16;
   return '<g class="nm" transform="translate(0,22) rotate(-1.5)"><rect x="' + (-w / 2) + '" y="-11" width="' + w + '" height="21" rx="2.5" fill="#FBF6EA" stroke="#5B4A42" stroke-opacity=".28" stroke-width="1"/>' +
-    '<text x="0" y="5" text-anchor="middle" font-size="14" font-family="LXGW WenKai TC, sans-serif" fill="#5B4A42">' + p.name + '</text></g>';
+    '<text x="0" y="5" text-anchor="middle" font-size="14" font-family="TW-Kai, sans-serif" fill="#5B4A42">' + p.name + '</text></g>';
 }
 /* 靜態的人物（列印教材用） */
 function personStatic(p, face) {
