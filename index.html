@@ -105,6 +105,22 @@
       .card { min-height: 128px; padding: 12px 8px; }
       .card .name { font-size: 1.1em; }
     }
+    /* ===== 右上角「說明」圓形按鈕＋說明視窗（老師要求：說明怎麼操作、以及設計用途） ===== */
+    .help-btn { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 16px; z-index: 5; width: 60px; height: 60px; border-radius: 50%;
+      border: 3px solid var(--brand); background: var(--surface); color: var(--brand); cursor: pointer; box-shadow: 0 4px 0 rgba(224,122,46,.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; padding: 0; }
+    .help-btn b { font-size: 26px; font-family: "Noto Sans TC", sans-serif; }
+    .help-btn small { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .help-btn:hover { background: #FFF4EA; }
+    .help { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(43,42,40,.45); }
+    .help-box { width: min(100%, 760px); max-height: 100%; overflow-y: auto; background: var(--bg); border-radius: var(--radius); border: 3px solid var(--brand); padding: 20px clamp(16px, 4vw, 32px) 28px; position: relative; }
+    .help-box h2 { margin: 0 52px 10px 0; font-size: clamp(24px, 4vw, 32px); }
+    .help-box h3 { margin: 22px 0 6px; font-size: 1.2em; color: var(--brand); display: flex; align-items: center; gap: 8px; }
+    .help-box h3 .say { min-width: 38px; min-height: 38px; }
+    .help-box p, .help-box li { margin: 4px 0; }
+    .help-box ul { margin: 4px 0; padding-left: 1.3em; }
+    .help-close { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); font-size: 24px; cursor: pointer; }
+    .help-close:hover { border-color: var(--brand); }
   </style>
 </head>
 <body>
@@ -135,6 +151,58 @@
       </div>
     </footer>
   </main>
+
+  <!-- 右上角說明（老師要求）：怎麼操作、這個學習樂園的用途 -->
+  <button class="help-btn" id="help-btn" type="button" aria-label="遊戲說明"><b>？</b><small>說明</small></button>
+  <div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-box">
+      <button class="help-close" id="help-close" type="button" aria-label="關閉">✕</button>
+      <h2 id="help-title">學習樂園說明</h2>
+
+      <h3>這是什麼地方？<button class="say" type="button" data-say="這是四德學輔班的特教老師，為班上的小朋友設計的學習樂園。內容跟著課本走，國語和數學每一課、每一個單元都有。在學校可以一起上課用，回家也可以自己玩著複習。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <p>這是四德學輔班的特教老師，為班上的小朋友設計的學習樂園。內容跟著課本（翰林、康軒、南一版）走，國語和數學每一課、每一個單元都有。在學校可以一起上課用，回家也可以自己玩著複習。</p>
+
+      <h3>老師為什麼這樣設計？<button class="say" type="button" data-say="每個小朋友學習的方式不一樣。所以這裡的字都有注音，每個地方都有喇叭可以念給你聽，不太會認字也能自己玩。每一關都切成小步驟，答完馬上知道對不對；做錯了會告訴你為什麼，錯的題目之後還會再練一次。做完關卡可以拿到食物，養大自己的恐龍，讓學習變得好玩。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <ul>
+        <li><b>看不懂字也能玩：</b>字都有注音，到處都有 🔊 喇叭，按一下就念給你聽。</li>
+        <li><b>一次只學一小步：</b>每一關切成小步驟，答完馬上知道對不對。</li>
+        <li><b>做錯沒關係：</b>會告訴你為什麼錯，錯的題目放進「錯題複習」再練一次。</li>
+        <li><b>越學越有趣：</b>做完關卡拿到食物，養大自己的恐龍。</li>
+        <li><b>給老師：</b>可以看每個學生的作答、批改造句，也能依高、中、低組印出學習單。</li>
+      </ul>
+
+      <h3>怎麼開始？<button class="say" type="button" data-say="第一步，選手機版或網頁版。用手機，按手機版；用平板或電腦，按網頁版。第二步，按你要學的科目和年級。第三步，想回到這裡，按上面的回學習樂園。看到喇叭，按一下就會念出來。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <ul>
+        <li><b>1. 選版本：</b>用手機按「手機版」，用平板或電腦按「網頁版」，之後也可以再換。</li>
+        <li><b>2. 選科目：</b>按你要學的國語或數學年級卡片。</li>
+        <li><b>3. 回到這裡：</b>按上面的「🏰 回學習樂園」。</li>
+        <li>看到 🔊 喇叭，按一下就會念出來。</li>
+      </ul>
+
+      <h3>國語怎麼玩？<button class="say" type="button" data-say="先按自己的名字，再選第幾課。本課先完成的關卡每一課都要做，例如朗讀課文、認識生字、學會語詞。加練挑戰是多練的，複習與小考可以練錯題，最後小考看看。朗讀課文要用麥克風，一段一段念，念對了會放煙火、拿到果實。做完關卡拿到星星和食物，可以餵恐龍，恐龍吃飽了會長大。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <ul>
+        <li><b>選自己：</b>先按自己的名字，再選第幾課。</li>
+        <li><b>🎯 本課先完成：</b>每一課都要做，例如朗讀課文、認識生字、學會語詞、句型。</li>
+        <li><b>⭐ 加練挑戰：</b>形近字、成語、修辭、聽聽看，想多練就玩。</li>
+        <li><b>🔁 複習與小考：</b>錯題複習把做錯的題目再練一次；單元測驗看看學會了沒有。</li>
+        <li><b>📖 朗讀課文：</b>按 🎤 一段一段念（要允許麥克風），念對了放煙火、拿到果實；念錯了按「🔁 再念一次」。不會念的字，點句子或按 🔊 先聽一遍。</li>
+        <li><b>🦕 恐龍：</b>做完關卡拿到星星和食物（果實、黃金果實、肉排），拿去餵恐龍，點數越多恐龍越大。</li>
+      </ul>
+
+      <h3>數學怎麼玩？<button class="say" type="button" data-say="數學每個單元都用遊戲練最常錯的地方，例如跑酷、兩分鐘挑戰、小偵探。第一次玩會先看遊戲說明，跟著做就會了。答錯的時候，會告訴你怎麼算。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <ul>
+        <li>每個單元用遊戲練最常錯的地方，例如跑酷、2 分鐘挑戰、小偵探。</li>
+        <li>第一次玩會先看遊戲說明，跟著做就會了；遊戲中按 📖 可以再看一次。</li>
+        <li>答錯時會告訴你怎麼算，再練一次。</li>
+      </ul>
+
+      <h3>課堂用教材、工具<button class="say" type="button" data-say="社會技巧，是在課堂上和喬治一起練習怎麼和別人相處。考試計時器，是定期評量時倒數四十分鐘用的。" aria-label="念出來"><img class="ico" src="assets/icons/speaker.svg" alt=""></button></h3>
+      <ul>
+        <li><b>社會技巧：</b>上課時和喬治一起練習怎麼和別人相處。</li>
+        <li><b>考試計時器：</b>定期評量時倒數 40 分鐘。</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- 第一次進來先選：手機版或網頁版（國語、數學都會照這個設定） -->
   <div class="chooser" id="chooser" hidden>
@@ -270,6 +338,15 @@
       var b = e.target.closest && e.target.closest('[data-say]');
       if (b) { e.preventDefault(); speak(b.dataset.say); }
     });
+    /* 說明視窗：只在首頁顯示右上角按鈕 */
+    var help = document.getElementById('help'), helpBtn = document.getElementById('help-btn');
+    helpBtn.onclick = function () { help.hidden = false; document.getElementById('help-close').focus(); };
+    function closeHelp() { help.hidden = true; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+    document.getElementById('help-close').onclick = closeHelp;
+    help.addEventListener('click', function (e) { if (e.target === help) closeHelp(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !help.hidden) closeHelp(); });
+    window.addEventListener('hashchange', function () { helpBtn.hidden = !!ALL[location.hash.replace(/^#\/?/, '').split('/')[0]]; closeHelp(); });
+    helpBtn.hidden = !!ALL[location.hash.replace(/^#\/?/, '').split('/')[0]];
     window.addEventListener('hashchange', route);
     route();
   </script>
