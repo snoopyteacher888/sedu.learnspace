@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上課點名</title>
+<link rel="stylesheet" href="../fonts/twkai/twkai.css">
+<style>
+  :root {
+    --wall: #F3EBDD; --floor: #D9B98C; --board: #2F5D4A; --chalk: #FBF7EE; --wood: #B07C4F; --wood-d: #8A5C36;
+    --ink: #2B2A28; --soft: #6B6760; --line: #E4DCCB; --ok: #2D8A57; --brand: #E07A2E;
+    --font: "TW-Kai", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; font-family: var(--font); color: var(--ink); }
+  body { background: linear-gradient(var(--wall) 0 58%, var(--floor) 58% 100%) fixed; padding: 14px 16px 30px; }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+
+  /* 班級門牌 */
+  .doors { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .doors button { border: 3px solid var(--wood-d); background: #FFF8EC; color: var(--wood-d); border-radius: 10px; padding: 6px 12px; font-size: clamp(15px, 1.8vw, 19px); font-weight: 700; box-shadow: 0 3px 0 var(--wood-d); }
+  .doors button.on { background: var(--wood-d); color: #fff; }
+
+  /* 黑板 */
+  .board { position: relative; background: var(--board); border: 12px solid var(--wood); border-radius: 10px; color: var(--chalk); padding: 14px 20px 18px; text-align: center;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.25), 0 6px 0 var(--wood-d); }
+  .board::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -22px; height: 10px; background: var(--wood-d); border-radius: 0 0 6px 6px; }
+  .board h1 { margin: 0; font-size: clamp(28px, 4.6vw, 50px); letter-spacing: .06em; }
+  .board .date { font-size: clamp(16px, 2.2vw, 24px); opacity: .9; margin-top: 4px; }
+  .board .count { font-size: clamp(20px, 3vw, 32px); margin-top: 6px; }
+  .board .count b { color: #F7D36B; font-size: 1.3em; }
+  .tools { position: absolute; top: 8px; right: 10px; display: flex; gap: 6px; }
+  .tools button { background: rgba(255,255,255,.14); color: var(--chalk); border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+
+  /* 座位 */
+  .room { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 18px; }
+  .seat { position: relative; background: none; border: 0; padding: 0; text-align: center; }
+  .seat .av { width: 112px; height: 112px; margin: 0 auto -16px; position: relative; z-index: 1; filter: grayscale(.85) opacity(.72); transition: filter .3s, transform .3s; }
+  .seat .av img, .seat .av svg { width: 100%; height: 100%; display: block; }
+  .seat .desk { position: relative; z-index: 2; background: var(--wood); border-radius: 10px 10px 4px 4px; padding: 12px 6px 10px; box-shadow: 0 6px 0 var(--wood-d); }
+  .seat .desk::before, .seat .desk::after { content: ""; position: absolute; bottom: -24px; width: 8px; height: 20px; background: var(--wood-d); }
+  .seat .desk::before { left: 14px; } .seat .desk::after { right: 14px; }
+  .seat .name { display: block; background: #FFFDF7; border-radius: 6px; padding: 4px 4px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; min-height: 1.5em; }
+  .seat .tick { position: absolute; top: -4px; right: 18%; z-index: 3; width: 40px; height: 40px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 24px; line-height: 40px; display: none; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+  .seat.here .av { filter: none; transform: translateY(-6px); animation: hi .6s ease; }
+  .seat.here .tick { display: block; animation: pop .4s ease; }
+  .seat.here .name { background: #E4F4E8; color: var(--ok); }
+  @keyframes hi { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-16px) scale(1.06); } 100% { transform: translateY(-6px) scale(1); } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .empty { text-align: center; margin-top: 50px; font-size: 22px; color: var(--soft); background: rgba(255,255,255,.7); border-radius: 16px; padding: 24px; }
+  .empty button { margin-top: 12px; }
+
+  /* 編輯名單 */
+  .edit { position: fixed; inset: 0; background: rgba(43,42,40,.5); z-index: 9; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .edit.show { display: flex; }
+  .panel { background: #FFFDF7; border-radius: 20px; width: min(100%, 820px); max-height: 100%; overflow-y: auto; padding: 18px 20px 22px; border: 3px solid var(--wood); }
+  .panel h2 { margin: 0 0 4px; }
+  .panel p { margin: 4px 0 12px; color: var(--soft); font-size: 15px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .row .pick { width: 64px; height: 64px; border: 2px solid var(--line); border-radius: 12px; background: #fff; padding: 2px; flex: none; }
+  .row .pick img, .row .pick svg { width: 100%; height: 100%; display: block; }
+  .row input { flex: 1; min-width: 0; font-size: 22px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; }
+  .row .del { border: 0; background: none; font-size: 22px; color: #B5483E; }
+  .row .mv { border: 1px solid var(--line); background: #fff; border-radius: 8px; font-size: 16px; width: 34px; height: 34px; }
+  .btn { font-size: 18px; font-weight: 700; padding: 10px 20px; border-radius: 12px; border: 0; background: var(--ok); color: #fff; }
+  .btn.sec { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .gallery { display: none; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; padding: 10px; background: #F4EEE2; border-radius: 12px; margin: 6px 0; }
+  .gallery.show { display: grid; }
+  .gallery button { border: 2px solid transparent; background: #fff; border-radius: 10px; padding: 2px; }
+  .gallery button.on { border-color: var(--brand); }
+  .gallery img, .gallery svg { width: 100%; display: block; }
+  textarea { width: 100%; height: 110px; font-size: 13px; border: 2px solid var(--line); border-radius: 10px; padding: 8px; display: none; margin-top: 8px; }
+  textarea.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="doors" id="doors" aria-label="選班級"></nav>
+  <section class="board">
+    <div class="tools"><button type="button" id="reset">↺ 重新點名</button><button type="button" id="editBtn">✏️ 編輯名單</button></div>
+    <h1 id="cname"></h1>
+    <div class="date" id="date"></div>
+    <div class="count" id="count"></div>
+  </section>
+  <main class="room" id="room"></main>
+</div>
+
+<div class="edit" id="edit" role="dialog" aria-label="編輯名單">
+  <div class="panel">
+    <h2 id="etitle">編輯名單</h2>
+    <p>名字只存在這台電腦，不會上傳到網路。點頭像可以換一張。</p>
+    <div id="rows"></div>
+    <div class="acts">
+      <button class="btn sec" type="button" id="add">＋ 新增學生</button>
+      <button class="btn sec" type="button" id="exp">📤 匯出名單</button>
+      <button class="btn sec" type="button" id="imp">📥 匯入名單</button>
+      <span style="flex:1"></span>
+      <button class="btn" type="button" id="done">完成</button>
+    </div>
+    <textarea id="io" placeholder="把匯出的文字貼在這裡，再按一次「匯入名單」"></textarea>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CLASSES = ['六年級數學A組', '六年級數學B組', '五年級數學A組', '五年級數學B組', '五年級數學C組＋四年級數學', '四年級國語＋三年級國語A組', '三年級數學A組', '二年級國語A組'];
+  var $ = function (id) { return document.getElementById(id); };
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var roster = get('roll-roster', {});            // { 班級: [{n:名字, a:頭像編號}] }
+  var cur = get('roll-class', 0);
+  var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  var att = get('roll-att', {});
+  if (att.day !== today) att = { day: today };     // 隔天自動清空
+  function list() { return roster[CLASSES[cur]] || (roster[CLASSES[cur]] = []); }
+  function here() { return att[CLASSES[cur]] || (att[CLASSES[cur]] = {}); }
+
+  /* ---- 頭像：Codex 畫好的 PNG 放在 avatars/a01.webp…；還沒有就用程式畫的 ---- */
+  var A = [ // 性別, 髮型, 瀏海, 眼鏡, 衣服
+    ['m','short',1,0,'#7FB3E8'],['m','short',0,0,'#7CC67E'],['m','short',1,'r','#F7D36B'],['m','short',0,'s','#E8716A'],
+    ['m','buzz',0,0,'#3F5C8C'],['m','buzz',0,'r','#F0A04B'],['m','fluffy',1,0,'#A88BD8'],['m','fluffy',1,'s','#A7A9AC'],
+    ['m','curly',1,0,'#4DB6AC'],['m','side',0,0,'#F4F1EA'],['m','spiky',0,0,'#9A6B3F'],['m','side',0,'r','#A9CBEB'],
+    ['f','bob',1,0,'#F4A6B8'],['f','bob',1,'r','#F7D36B'],['f','bob',0,0,'#9ED9C3'],['f','pony',1,0,'#E8716A'],
+    ['f','pony',0,'s','#7FB3E8'],['f','twin',1,0,'#A88BD8'],['f','twin',0,0,'#F0A04B'],['f','long',1,0,'#F4F1EA'],
+    ['f','long',0,0,'#3F5C8C'],['f','long',1,'r','#7CC67E'],['f','bun',1,0,'#F2998A'],['f','mid',0,0,'#F5DE8C']
+  ];
+  var IMG = {};
+  function svgAv(i) {
+    var p = A[i % A.length], h = '#4A3326', hair = p[1], bang = p[2], g = p[3], back = '', top = '';
+    if (hair === 'long') back = '<path d="M25 46 Q22 86 34 90 L66 90 Q78 86 75 46 Z" fill="' + h + '"/>';
+    if (hair === 'pony') back = '<path d="M70 34 Q92 40 84 72 Q80 56 70 50 Z" fill="' + h + '"/><circle cx="72" cy="35" r="4" fill="#E8716A"/>';
+    if (hair === 'twin') back = '<path d="M27 50 Q16 62 22 80 Q28 70 31 58Z M73 50 Q84 62 78 80 Q72 70 69 58Z" fill="' + h + '"/><circle cx="23" cy="78" r="3.5" fill="#F7D36B"/><circle cx="77" cy="78" r="3.5" fill="#F7D36B"/>';
+    if (hair === 'bun') back = '<circle cx="50" cy="19" r="10" fill="' + h + '"/>';
+    if (hair === 'mid') back = '<path d="M25 46 Q22 70 30 72 L70 72 Q78 70 75 46 Z" fill="' + h + '"/>';
+    if (hair === 'bob') back = '<path d="M25 46 Q23 68 32 70 L68 70 Q77 68 75 46 Z" fill="' + h + '"/>';
+    var capH = hair === 'fluffy' ? 'M24 50 Q20 16 50 16 Q80 16 76 50 Q72 34 50 32 Q28 34 24 50Z' : 'M27 50 Q26 21 50 21 Q74 21 73 50 Q70 35 50 33 Q30 35 27 50Z';
+    top = '<path d="' + capH + '" fill="' + h + '"' + (hair === 'buzz' ? ' opacity=".55"' : '') + '/>';
+    if (hair === 'curly') top += [30, 38, 46, 54, 62, 70].map(function (x, k) { return '<circle cx="' + x + '" cy="' + (k % 2 ? 22 : 25) + '" r="7" fill="' + h + '"/>'; }).join('');
+    if (hair === 'spiky') top += '<path d="M30 30 L34 16 L40 26 L46 13 L52 25 L58 13 L63 26 L69 17 L71 32 Z" fill="' + h + '"/>';
+    if (hair === 'side') top += '<path d="M30 40 Q36 26 62 27 Q52 30 44 38 Z" fill="' + h + '"/>';
+    if (bang && hair !== 'buzz') top += '<path d="M29 45 Q31 28 50 28 Q69 28 71 45 L65 39 L59 44 L53 38 L47 44 L41 38 L35 44 Z" fill="' + h + '"/>';
+    else if (hair !== 'buzz' && hair !== 'side' && hair !== 'spiky') top += '<path d="M29 42 Q36 30 50 29 Q64 30 71 42 Q62 34 50 34 Q38 34 29 42Z" fill="' + h + '"/>';
+    var gl = g === 'r' ? '<g fill="none" stroke="#3B3B3B" stroke-width="2"><circle cx="41" cy="51" r="6.5"/><circle cx="59" cy="51" r="6.5"/><path d="M47.5 51 H52.5"/></g>'
+      : g === 's' ? '<g fill="none" stroke="#3B3B3B" stroke-width="2"><rect x="33.5" y="45.5" width="14" height="11" rx="2"/><rect x="52.5" y="45.5" width="14" height="11" rx="2"/><path d="M47.5 50 H52.5"/></g>' : '';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + back +
+      '<path d="M16 100 Q18 76 50 74 Q82 76 84 100Z" fill="' + p[4] + '" stroke="rgba(0,0,0,.08)"/><path d="M42 74 L50 84 L58 74" fill="#fff" opacity=".85"/>' +
+      '<rect x="44" y="64" width="12" height="12" rx="5" fill="#F0C7A6"/><circle cx="27" cy="52" r="5" fill="#F3CBAA"/><circle cx="73" cy="52" r="5" fill="#F3CBAA"/>' +
+      '<ellipse cx="50" cy="49" rx="23" ry="24" fill="#F7D6BA"/>' + top +
+      '<circle cx="41" cy="51" r="3.4" fill="#2B2A28"/><circle cx="59" cy="51" r="3.4" fill="#2B2A28"/><circle cx="42.2" cy="49.8" r="1.1" fill="#fff"/><circle cx="60.2" cy="49.8" r="1.1" fill="#fff"/>' +
+      '<ellipse cx="35" cy="59" rx="4" ry="2.4" fill="#F28B82" opacity=".55"/><ellipse cx="65" cy="59" rx="4" ry="2.4" fill="#F28B82" opacity=".55"/>' +
+      '<path d="M44 61 Q50 66 56 61" stroke="#8A4B3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>' + gl + '</svg>';
+  }
+  function av(i) { var f = 'a' + ('0' + (i % 24 + 1)).slice(-2); return IMG[f] ? '<img src="avatars/' + f + '.webp" alt="">' : svgAv(i); }
+  // 有 Codex 的頭像就換上
+  A.forEach(function (x, i) {
+    var f = 'a' + ('0' + (i + 1)).slice(-2), im = new Image();
+    im.onload = function () { IMG[f] = 1; clearTimeout(window._rr); window._rr = setTimeout(render, 80); };
+    im.src = 'avatars/' + f + '.webp';
+  });
+
+  /* ---- 畫面 ---- */
+  function render() {
+    $('doors').innerHTML = CLASSES.map(function (c, i) { return '<button type="button" data-i="' + i + '"' + (i === cur ? ' class="on"' : '') + '>' + c + '</button>'; }).join('');
+    $('cname').textContent = CLASSES[cur];
+    $('date').textContent = (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日　星期' + '日一二三四五六'[d.getDay()];
+    var L = list(), H = here(), n = L.filter(function (s) { return H[s.n]; }).length;
+    $('count').innerHTML = L.length ? '已到 <b>' + n + '</b> / ' + L.length + ' 人' + (n === L.length ? '　🎉 全部到齊！' : '') : '';
+    $('room').innerHTML = L.length ? L.map(function (s, i) {
+      return '<button class="seat' + (H[s.n] ? ' here' : '') + '" type="button" data-k="' + i + '"><span class="tick">✓</span><div class="av">' + av(s.a) + '</div>' +
+        '<div class="desk"><span class="name">' + esc(s.n) + '</span></div></button>';
+    }).join('') : '<div class="empty" style="grid-column:1/-1">這班還沒有名單<br><button class="btn" type="button" onclick="document.getElementById(\'editBtn\').click()">✏️ 輸入學生名字</button></div>';
+  }
+  $('doors').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; put('roll-class', cur); render(); };
+  $('room').onclick = function (e) {
+    var b = e.target.closest('.seat'); if (!b) return;
+    var s = list()[+b.dataset.k], H = here();
+    if (H[s.n]) { delete H[s.n]; } else { H[s.n] = 1; chime(); say(s.n + '，到！'); }
+    put('roll-att', att); render();
+  };
+  $('reset').onclick = function () { if (confirm('這班要重新點名嗎？')) { att[CLASSES[cur]] = {}; put('roll-att', att); render(); } };
+
+  /* ---- 編輯名單 ---- */
+  var openPick = -1;
+  function rows() {
+    var L = list();
+    $('etitle').textContent = '編輯名單：' + CLASSES[cur];
+    $('rows').innerHTML = L.map(function (s, i) {
+      return '<div class="row"><button class="pick" type="button" data-p="' + i + '" aria-label="換頭像">' + av(s.a) + '</button>' +
+        '<input type="text" value="' + esc(s.n) + '" data-n="' + i + '" placeholder="學生名字" maxlength="12">' +
+        '<button class="mv" type="button" data-up="' + i + '" aria-label="往前">▲</button><button class="mv" type="button" data-dn="' + i + '" aria-label="往後">▼</button>' +
+        '<button class="del" type="button" data-del="' + i + '" aria-label="刪除">🗑</button></div>' +
+        (openPick === i ? '<div class="gallery show">' + A.map(function (x, k) { return '<button type="button" data-set="' + i + ',' + k + '"' + (s.a === k ? ' class="on"' : '') + '>' + av(k) + '</button>'; }).join('') + '</div>' : '');
+    }).join('') || '<p>還沒有學生，按「＋ 新增學生」。</p>';
+  }
+  function used() { return list().map(function (s) { return s.a; }); }
+  $('editBtn').onclick = function () { openPick = -1; rows(); $('edit').classList.add('show'); };
+  $('add').onclick = function () {
+    var u = used(), a = 0; while (u.indexOf(a) >= 0 && a < 23) a++;
+    list().push({ n: '', a: a }); rows();
+    var ins = $('rows').querySelectorAll('input'); ins[ins.length - 1].focus();
+  };
+  $('rows').addEventListener('input', function (e) { var i = e.target.dataset.n; if (i != null) list()[+i].n = e.target.value.trim(); });
+  $('rows').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return; var L = list(), x;
+    if (b.dataset.p != null) { x = +b.dataset.p; openPick = openPick === x ? -1 : x; }
+    else if (b.dataset.set) { x = b.dataset.set.split(','); L[+x[0]].a = +x[1]; openPick = -1; }
+    else if (b.dataset.del != null) { x = +b.dataset.del; if (!confirm('刪除「' + (L[x].n || '這位學生') + '」？')) return; L.splice(x, 1); openPick = -1; }
+    else if (b.dataset.up != null) { x = +b.dataset.up; if (x > 0) L.splice(x - 1, 0, L.splice(x, 1)[0]); }
+    else if (b.dataset.dn != null) { x = +b.dataset.dn; if (x < L.length - 1) L.splice(x + 1, 0, L.splice(x, 1)[0]); }
+    rows();
+  };
+  function save() { roster[CLASSES[cur]] = list().filter(function (s) { return s.n; }); put('roll-roster', roster); }
+  $('done').onclick = function () { save(); $('edit').classList.remove('show'); $('io').classList.remove('show'); render(); };
+  $('exp').onclick = function () {
+    save(); var t = JSON.stringify(roster); var io = $('io'); io.value = t; io.classList.add('show'); io.select();
+    try { navigator.clipboard.writeText(t); alert('已複製全部班級的名單。到另一台電腦按「匯入名單」貼上就好。'); } catch (e) {}
+  };
+  $('imp').onclick = function () {
+    var io = $('io');
+    if (!io.classList.contains('show') || !io.value.trim()) { io.value = ''; io.classList.add('show'); io.focus(); return; }
+    try { var r = JSON.parse(io.value); if (typeof r !== 'object') throw 0; if (!confirm('用匯入的名單取代這台電腦的名單？')) return;
+      roster = r; put('roll-roster', roster); io.classList.remove('show'); rows(); render(); alert('匯入完成！'); }
+    catch (e) { alert('看不懂這段文字，請貼上「匯出名單」複製的內容。'); }
+  };
+
+  /* ---- 聲音 ---- */
+  var ac;
+  function chime() {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+      [660, 880].forEach(function (f, i) { var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .12;
+        o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.start(t); o.stop(t + .45); });
+    } catch (e) {}
+  }
+  function say(t) { if (!window.speechSynthesis) return; var u = new SpeechSynthesisUtterance(t); u.lang = 'zh-TW'; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+
+  put('roll-att', att);
+  render();
+})();
+</script>
+</body>
+</html>
