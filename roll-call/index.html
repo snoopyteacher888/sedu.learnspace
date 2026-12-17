@@ -54,6 +54,17 @@
   .seat.late .name { background: #FBE3E0; color: #B5332A; }
   .board .period { font-size: clamp(16px, 2.2vw, 24px); margin-top: 4px; color: #F7D36B; }
   .board .count i { font-style: normal; color: #FF9C8F; }
+  .board .now { position: absolute; top: 10px; left: 14px; font-size: clamp(22px, 3.4vw, 38px); font-weight: 700; font-family: "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #F7D36B; }
+  .bell { position: fixed; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; background: rgba(47, 93, 74, .35); cursor: pointer; }
+  .bell.show { display: flex; }
+  .bell .box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .bell svg { width: min(42vw, 280px); animation: jump .7s ease-in-out infinite; transform-origin: 50% 100%; }
+  .bell .ring { animation: ring .18s linear infinite alternate; transform-origin: 60px 60px; }
+  .bell b { background: #fff; color: #D0453B; border-radius: 24px; padding: 14px 32px; font-size: clamp(40px, 8vw, 90px); box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: bob 1.4s ease-in-out infinite; }
+  .bell small { color: #fff; font-size: 18px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  @keyframes jump { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-40px) rotate(6deg); } }
+  @keyframes ring { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  @keyframes bob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   @keyframes hi { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-16px) scale(1.06); } 100% { transform: translateY(-6px) scale(1); } }
   @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
   .empty { text-align: center; margin-top: 50px; font-size: 22px; color: var(--soft); background: rgba(255,255,255,.7); border-radius: 16px; padding: 24px; }
@@ -88,12 +99,28 @@
   <nav class="doors" id="doors" aria-label="選班級"></nav>
   <section class="board">
     <div class="tools"><button type="button" id="reset">↺ 重新點名</button><button type="button" id="editBtn">✏️ 編輯名單</button></div>
+    <div class="now" id="now"></div>
     <h1 id="cname"></h1>
     <div class="date" id="date"></div>
     <div class="period" id="period"></div>
     <div class="count" id="count"></div>
   </section>
   <main class="room" id="room"></main>
+</div>
+
+<div class="bell" id="bell" role="alert">
+  <div class="box">
+    <svg viewBox="0 0 120 130" aria-hidden="true"><g class="ring">
+      <circle cx="30" cy="22" r="15" fill="#F7B955" stroke="#2B2A28" stroke-width="4"/><circle cx="90" cy="22" r="15" fill="#F7B955" stroke="#2B2A28" stroke-width="4"/>
+      <path d="M32 108 L22 124 M88 108 L98 124" stroke="#2B2A28" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="60" cy="68" r="46" fill="#E8716A" stroke="#2B2A28" stroke-width="4"/><circle cx="60" cy="68" r="36" fill="#FFFDF7"/>
+      <circle cx="47" cy="62" r="4.5" fill="#2B2A28"/><circle cx="73" cy="62" r="4.5" fill="#2B2A28"/><circle cx="48.5" cy="60.5" r="1.5" fill="#fff"/><circle cx="74.5" cy="60.5" r="1.5" fill="#fff"/>
+      <ellipse cx="40" cy="74" rx="5" ry="3" fill="#F28B82" opacity=".6"/><ellipse cx="80" cy="74" rx="5" ry="3" fill="#F28B82" opacity=".6"/>
+      <ellipse cx="60" cy="80" rx="8" ry="7" fill="#B5332A"/>
+      <rect x="56" y="6" width="8" height="12" rx="3" fill="#2B2A28"/></g></svg>
+    <b>上課了！回座位</b>
+    <small>點一下關閉</small>
+  </div>
 </div>
 
 <div class="edit" id="edit" role="dialog" aria-label="編輯名單">
@@ -293,7 +320,19 @@
 
   put('roll-att', att);
   render();
-  setInterval(function () { $('period').textContent = '⏰ ' + nowPeriod(); }, 30000);
+  /* ---- 現在時間＋上課鬧鐘（沒有聲音，只有畫面） ---- */
+  var rang = {};
+  function tickNow() {
+    var x = new Date(), hm = x.getHours() + ':' + ('0' + x.getMinutes()).slice(-2);
+    $('now').textContent = hm + ':' + ('0' + x.getSeconds()).slice(-2);
+    $('period').textContent = '⏰ ' + nowPeriod();
+    if (BELLS.indexOf(hm) >= 0 && !rang[hm]) {
+      rang[hm] = 1; $('bell').classList.add('show');
+      clearTimeout(window._bellT); window._bellT = setTimeout(function () { $('bell').classList.remove('show'); }, 90000);
+    }
+  }
+  $('bell').onclick = function () { $('bell').classList.remove('show'); };
+  tickNow(); setInterval(tickNow, 1000);
 })();
 </script>
 </body>
