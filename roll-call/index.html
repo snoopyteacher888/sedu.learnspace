@@ -142,7 +142,8 @@
     ['m','curly',1,0,'#4DB6AC'],['m','side',0,0,'#F4F1EA'],['m','spiky',0,0,'#9A6B3F'],['m','side',0,'r','#A9CBEB'],
     ['f','bob',1,0,'#F4A6B8'],['f','bob',1,'r','#F7D36B'],['f','bob',0,0,'#9ED9C3'],['f','pony',1,0,'#E8716A'],
     ['f','pony',0,'s','#7FB3E8'],['f','twin',1,0,'#A88BD8'],['f','twin',0,0,'#F0A04B'],['f','long',1,0,'#F4F1EA'],
-    ['f','long',0,0,'#3F5C8C'],['f','long',1,'r','#7CC67E'],['f','bun',1,0,'#F2998A'],['f','mid',0,0,'#F5DE8C']
+    ['f','long',0,0,'#3F5C8C'],['f','long',1,'r','#7CC67E'],['f','bun',1,0,'#F2998A'],['f','mid',0,0,'#F5DE8C'],
+    ['f','pony',1,0,'#C79AE7']
   ];
   var IMG = {};
   function svgAv(i) {
@@ -170,7 +171,7 @@
       '<ellipse cx="35" cy="59" rx="4" ry="2.4" fill="#F28B82" opacity=".55"/><ellipse cx="65" cy="59" rx="4" ry="2.4" fill="#F28B82" opacity=".55"/>' +
       '<path d="M44 61 Q50 66 56 61" stroke="#8A4B3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>' + gl + '</svg>';
   }
-  function av(i) { var f = 'a' + ('0' + (i % 24 + 1)).slice(-2); return IMG[f] ? '<img src="avatars/' + f + '.webp" alt="">' : svgAv(i); }
+  function av(i) { var f = 'a' + ('0' + (i % A.length + 1)).slice(-2); return IMG[f] ? '<img src="avatars/' + f + '.webp" alt="">' : svgAv(i); }
   // 有 Codex 的頭像就換上
   A.forEach(function (x, i) {
     var f = 'a' + ('0' + (i + 1)).slice(-2), im = new Image();
@@ -239,7 +240,7 @@
   function used() { return list().map(function (s) { return s.a; }); }
   $('editBtn').onclick = function () { openPick = -1; rows(); $('edit').classList.add('show'); };
   $('add').onclick = function () {
-    var u = used(), a = 0; while (u.indexOf(a) >= 0 && a < 23) a++;
+    var u = used(), a = 0; while (u.indexOf(a) >= 0 && a < A.length - 1) a++;
     list().push({ n: '', a: a }); rows();
     var ins = $('rows').querySelectorAll('input'); ins[ins.length - 1].focus();
   };
