@@ -106,14 +106,18 @@
 
 <script>
 (function () {
-  var CLASSES = ['六年級數學A組', '六年級數學B組', '五年級數學A組', '五年級數學B組', '五年級數學C組＋四年級數學', '四年級國語＋三年級國語A組', '三年級數學A組', '二年級國語A組'];
+  var CLASSES = ['六甲丙', '六乙丁', '五甲丁', '五乙', '五丙四甲', '三甲乙丙', '四甲三甲乙丙', '二甲丙', '社會技巧組'];
+  // 舊班名的名單搬到新班名（只搬一次）
+  var OLD = { '六年級數學A組': '六甲丙', '六年級數學B組': '六乙丁', '五年級數學A組': '五甲丁', '五年級數學B組': '五乙', '五年級數學C組＋四年級數學': '五丙四甲', '四年級國語＋三年級國語A組': '四甲三甲乙丙', '三年級數學A組': '三甲乙丙', '二年級國語A組': '二甲丙' };
   var $ = function (id) { return document.getElementById(id); };
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var roster = get('roll-roster', {});            // { 班級: [{n:名字, a:頭像編號}] }
+  Object.keys(OLD).forEach(function (k) { if (roster[k]) { if (!(roster[OLD[k]] || []).length) roster[OLD[k]] = roster[k]; delete roster[k]; put('roll-roster', roster); } });
   var cur = get('roll-class', 0);
+  if (!(cur >= 0 && cur < CLASSES.length)) cur = 0;
   var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
   var att = get('roll-att', {});
   if (att.day !== today) att = { day: today };     // 隔天自動清空
