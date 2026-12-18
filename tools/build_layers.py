@@ -8,7 +8,8 @@ PFX = {'george': 'g', 'teacher': 't', 'ru': 'r', 'qing': 'q', 'ming': 'm', 'wei'
 # 情境沿用別的情境的角色：{情境: [(來源情境, 角色前綴), ...]}
 SHARE = {d: [('S01_hall', 'george')] for d in ['S02_call', 'S03_oops', 'S04_join', 'S05_laugh', 'S06_help', 'S07_nose', 'S08_share', 'S09_prank', 'S10_friend', 'S11_busy', 'S12_truth', 'S13_shop']}
 for d in ['S05_laugh', 'S06_help', 'S08_share', 'S11_busy']: SHARE[d].append(('S02_call', 'teacher'))
-LOOP = {'george_seat_twirl'}
+CUTS = {'S05_laugh': [('desk', 'george_read_closed_w', 356, 385)]}
+LOOP = {'george_seat_twirl', 'george_wash'}
 BLINK_TO = {('S01_hall', 'm'): 'listen', ('S01_hall', 'q'): 'talk'}  # 只有眨眼、沒有動作名的圖，歸到哪個動作   # 不移動時也一直輪流換的動作
 
 def files(d):
@@ -76,6 +77,15 @@ for d in dirs:
         sp = poses(sd, sn, src_cache[sd][1]).get(PFX[pre], {})
         mine = P.setdefault(PFX[pre], {})
         for pn, o in sp.items(): mine.setdefault(pn, o)
+    for (key, frm, x0, y0) in CUTS.get(d, []):  # 從角色圖切出家具（例如桌子），角色換動作時家具還在
+        from PIL import Image
+        im = Image.open(f'{ROOT}/anim/{d}/layers/{frm}.webp').convert('RGBA'); a = im.split()[3]
+        a = a.point(lambda v: v); px = a.load()
+        for yy in range(im.size[1]):
+            for xx in range(im.size[0]):
+                if xx < x0 or yy < y0: px[xx, yy] = 0
+        im.putalpha(a); im.save(f'{ROOT}/anim/{d}/layers/{key}_w.webp', quality=90)
+        P[key] = {'_': {'base': f'{d}/{key}_w'}}
     bgs = sorted(n[:-4] for n in names if n.startswith('bg'))
     all_sets[d] = {'bg': bgs, 'pose': P}
 old = {}

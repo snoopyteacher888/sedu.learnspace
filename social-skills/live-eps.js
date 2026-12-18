@@ -113,4 +113,102 @@
     29: L(.08, S4([{ p: 'front', x: .18 }, { t: 1500, p: 'thumbs' }], HELD)),
     30: L(.08, S4([{ p: 'front', x: .18 }], HELD))
   });
+
+  /* ---------- 情境 5：被笑的時候（S05_laugh）：喬治站著念課文，桌子另外切出來 ---------- */
+  var GX = .383, GS = .335;   // 拿課本（含桌子）的圖放 GX；單獨站著的圖放 GS
+  var T5 = [{ p: 'stand', x: .16, y: .90, s: 1.18 }], DESK = [{ p: '_', x: GX }];
+  function w5(p, more) { return [{ p: p, x: .62, y: .83, s: 1.04 }].concat(more || []); }
+  function r5(p) { return [{ p: p || 'seat', x: .80, y: .855, s: 1.08 }]; }
+  function S5(g, o) { o = o || {}; return { t: o.t || T5, g: g, desk: DESK, w: o.w || w5('seat'), r: o.r || r5() }; }
+  function rd(p, more) { return [{ p: p, x: GX }].concat(more || []); }
+  put(EP.laugh, {
+    0: L([.1, .3], S5(rd('read')), 4500),
+    1: L(.15, S5(rd('read'))),
+    2: L(.2, S5(rd('read', [{ t: 1500, p: 'tense' }]))),
+    3: L([.3, .45], S5(rd('tense'), { w: w5('seat_smirk') }), 2000),
+    4: L(.3, S5(rd('tense'), { w: w5('seat_smirk') })),
+    5: L(.2, S5(rd('tense'), { w: w5('seat_smirk') })),
+    6: L([.2, .3], S5([{ p: 'argue', x: GS }, { t: 1400, p: 'lunge', x: [GS, .48], d: 450 }], { w: w5('seat_smirk', [{ t: 1600, p: 'seat_tense' }]), r: r5('seat_worry') }), 1500),
+    7: L([.3, .12], S5([{ p: 'lunge', x: .48 }], { t: [{ p: 'stop_palm', x: .16, y: .90, s: 1.18 }], w: w5('seat_tense'), r: r5('seat_worry') }), 1500),
+    8: L(.2, S5([{ p: 'lunge', x: .48 }], { t: [{ p: 'stop_palm', x: .16, y: .90, s: 1.18 }], w: w5('seat_tense'), r: r5('seat_worry') })),
+    9: L(.2, S5([{ p: 'lunge', x: .48 }], { t: [{ p: 'stop_palm', x: .16, y: .90, s: 1.18 }], w: w5('seat_tense'), r: r5('seat_worry') })),
+    15: L(.2, { g: [{ p: 'tense', x: GX }, { t: 1500, p: 'read' }], desk: DESK }),
+    16: L(.2, { g: rd('read'), desk: DESK }),
+    17: L(.2, { g: rd('read', [{ t: 1500, p: 'breathe_in' }]), desk: DESK }),
+    19: L(.2, { g: rd('breathe_out'), desk: DESK }),
+    20: L(.2, { g: [{ p: 'firm', x: GS }], desk: DESK }),
+    21: L(.2, { g: [{ p: 'firm', x: GS }], desk: DESK }),
+    22: L(.05, { g: [{ p: 'to_teacher', x: .30 }], desk: DESK, t: T5 }),
+    23: L(.05, { g: [{ p: 'to_teacher', x: .30 }], desk: DESK, t: T5 }),
+    24: L([.1, .3], S5(rd('read')), 4500),
+    25: L([.3, .4], S5(rd('read', [{ t: 1200, p: 'tense' }]), { w: w5('seat_smirk') }), 2000),
+    26: L(.3, S5(rd('tense'), { w: w5('seat_smirk') })),
+    27: L(.25, S5(rd('breathe_in', [{ t: 1500, p: 'breathe_out' }, { t: 3000, p: 'breathe_in' }, { t: 4500, p: 'breathe_out' }]), { w: w5('seat_smirk', [{ t: 3000, p: 'seat' }]) })),
+    28: L(.3, S5([{ p: 'firm', x: GS }], { w: w5('seat_serious') })),
+    29: L(.32, S5([{ p: 'firm', x: GS }], { w: w5('seat') })),
+    30: L(.05, S5([{ p: 'to_teacher', x: .30 }], { t: [{ p: 'stand', x: .16, y: .90, s: 1.18 }, { t: 2600, p: 'calm' }] })),
+    31: L([.1, .25], S5(rd('read')), 3500),
+    32: L(.1, S5(rd('read'), { t: [{ p: 'calm', x: .16, y: .90, s: 1.18 }] })),
+    33: L(.15, S5(rd('read')))
+  });
+
+  /* ---------- 情境 6：不會的時候（S06_help） ---------- */
+  function S6(g, t, r) { return { g: g, t: t || [{ p: 'stand', x: .28 }], r: r || [{ p: 'seat_work', x: .69 }] }; }
+  function g6(p, more) { return [{ p: p, x: .49 }].concat(more || []); }
+  put(EP.help, {
+    0: L([.1, .3], S6(g6('seat_work')), 4500),
+    1: L(.35, S6(g6('seat_work', [{ t: 1500, p: 'seat_confused' }]))),
+    2: L(.35, S6(g6('seat_confused'))),
+    3: L(.35, S6(g6('seat_confused'))),
+    4: L([.35, .42], S6(g6('seat_confused', [{ t: 600, p: 'seat_slump' }])), 2500),
+    5: L([.3, .15], S6(g6('seat_slump')), 2000),
+    6: L(.2, S6(g6('seat_slump'))),
+    12: L(.35, { g: g6('seat_work', [{ t: 1500, p: 'seat_draw' }]) }),
+    14: L(.35, { g: g6('seat_draw', [{ t: 1500, p: 'seat_raise' }]) }),
+    15: L(.35, { g: g6('seat_raise') }),
+    16: L(.35, { g: g6('seat_point') }),
+    17: L(.35, { g: g6('seat_point') }),
+    18: L(.35, { g: g6('seat_thanks') }),
+    19: L(.35, { g: g6('seat_thanks') }),
+    20: L([.1, .3], S6(g6('seat_work', [{ t: 2500, p: 'seat_confused' }])), 4500),
+    21: L(.35, S6(g6('seat_draw'))),
+    22: L(.35, S6(g6('seat_confused'))),
+    23: L([.35, .2], S6(g6('seat_confused', [{ t: 600, p: 'seat_raise' }])), 2500),
+    24: L(.2, S6(g6('seat_raise', [{ t: 1800, p: 'seat_work' }]), [{ p: 'walk', x: [.28, .38], d: 1500, then: 'listen' }])),
+    25: L(.25, S6(g6('seat_point'), [{ p: 'listen', x: .38 }])),
+    26: L(.25, S6(g6('seat_work', [{ t: 2200, p: 'seat_nod' }]), [{ p: 'crouch', x: .40 }])),
+    27: L(.25, S6(g6('seat_thanks'), [{ p: 'stand', x: .38 }, { t: 1600, p: 'nod' }])),
+    28: L([.25, .3], S6(g6('seat_draw', [{ t: 1600, p: 'seat_work' }]), [{ p: 'walk', x: [.38, .26], f: 1, d: 1800, then: 'stand' }, { t: 1800, f: 0 }]), 3000),
+    29: L(.3, S6(g6('seat_work'), [{ p: 'stand', x: .26 }]))
+  });
+
+  /* ---------- 情境 7：鼻子癢（S07_nose）：離開座位的鏡頭不拍到喬治的位子 ---------- */
+  var Q7 = [{ p: 'seat', x: .49 }];
+  function S7(g, q) { return { g: g, q: q || Q7 }; }
+  function g7(p, more) { return [{ p: p, x: .28 }].concat(more || []); }
+  var THROW = [{ p: 'throw', x: .89, y: .78, s: .86 }];
+  var WASH = [{ p: 'wash', x: .70, y: .70, s: .65 }];
+  put(EP.nose, {
+    0: L([.0, .1], S7(g7('seat')), 4000),
+    1: L(.05, S7(g7('seat', [{ t: 500, p: 'seat_itch' }]))),
+    2: L(.05, S7(g7('seat_itch', [{ t: 900, p: 'seat_finger' }]))),
+    3: L(.08, S7(g7('seat_finger'), [{ p: 'seat_worry', x: .49 }])),
+    4: L(.08, S7(g7('seat_finger'), [{ p: 'seat_worry', x: .49 }, { t: 800, p: 'seat_away' }])),
+    5: L(.08, S7(g7('seat_finger'), [{ p: 'seat_away', x: .49 }])),
+    11: L(.05, { g: g7('seat', [{ t: 1400, p: 'seat_tissue' }]) }),
+    12: L(.05, { g: g7('seat_tissue', [{ t: 1400, p: 'seat_wipe' }]) }),
+    13: L(.05, { g: g7('seat_wipe') }),
+    14: L([.9, 1], { g: THROW }, 2000),
+    15: L(.75, { g: WASH }),
+    16: L(.75, { g: WASH }),
+    17: L(.75, { g: WASH.concat([{ t: 2500, p: 'dry' }]) }),
+    18: L([.0, .1], S7(g7('seat')), 4000),
+    19: L(.05, S7(g7('seat_itch'))),
+    20: L(.05, S7(g7('seat_itch', [{ t: 900, p: 'seat_tissue' }]))),
+    21: L(.05, S7(g7('seat_tissue', [{ t: 800, p: 'seat_wipe' }]))),
+    22: L([.9, 1], S7(THROW), 2000),
+    23: L([1, .8], S7([{ p: 'walk', x: .88, y: .78, s: .86, f: 1 }, { t: 0, p: 'walk', x: [.88, .70], y: [.78, .70], s: .65, f: 1, d: 1700, then: 'wash' }, { t: 1700, f: 0 }, { t: 4200, p: 'dry' }]), 1800),
+    24: L(.05, S7(g7('seat'))),
+    25: L(.05, S7(g7('seat')))
+  });
 })(window.EPISODES);
