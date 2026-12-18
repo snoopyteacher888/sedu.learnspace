@@ -211,4 +211,104 @@
     24: L(.05, S7(g7('seat'))),
     25: L(.05, S7(g7('seat')))
   });
+
+  /* ---------- 情境 8：我好想說（S08_share） ---------- */
+  function t8(p, more) { return [{ p: p, x: .30, y: .89, s: 1.07 }].concat(more || []); }
+  function g8(p, more) { return [{ p: p, x: .555 }].concat(more || []); }
+  function r8(p) { return [{ p: p || 'seat', x: .755, y: .91 }]; }
+  function S8(g, t, r) { return { g: g, t: t || t8('point_board'), r: r || r8() }; }
+  put(EP.share, {
+    0: L([.1, .3], S8(g8('seat')), 4500),
+    1: L(.2, S8(g8('seat'), t8('stand', [{ t: 1800, p: 'point_board' }]))),
+    2: L([.35, .45], S8(g8('seat', [{ t: 700, p: 'seat_excited' }])), 2000),
+    3: L(.4, S8(g8('seat_excited'))),
+    4: L([.4, .3], S8(g8('seat_blurt'), t8('point_board', [{ t: 1500, p: 'stand' }]), r8('seat_awkward')), 2500),
+    5: L([.4, .5], S8(g8('seat_blurt'), t8('stand'), r8('seat_awkward')), 2000),
+    6: L([.45, .3], S8(g8('seat_blurt'), t8('listen'), r8('seat_awkward')), 3000),
+    7: L(.3, S8(g8('seat_blurt'), t8('listen'), r8('seat_awkward'))),
+    13: L(.45, { g: g8('seat', [{ t: 1400, p: 'seat_raise' }]) }),
+    14: L(.45, { g: g8('seat_raise') }),
+    15: L(.45, { g: g8('seat_raise', [{ t: 2400, p: 'seat_hold' }]) }),
+    17: L(.45, { g: g8('seat_share') }),
+    18: L(.45, { g: g8('seat_hold', [{ t: 1600, p: 'seat_write' }]) }),
+    19: L(.45, { g: g8('seat_write') }),
+    20: L(.45, { g: g8('seat_write') }),
+    21: L([.1, .3], S8(g8('seat')), 4500),
+    22: L(.4, S8(g8('seat_excited', [{ t: 1600, p: 'seat_raise' }]))),
+    23: L([.4, .3], S8(g8('seat_raise')), 2500),
+    24: L(.35, S8(g8('seat_raise', [{ t: 1800, p: 'seat_hold' }]))),
+    25: L(.4, S8(g8('seat_write'))),
+    26: L(.25, S8(g8('seat_raise', [{ t: 1500, p: 'seat_hold' }]), t8('call'))),
+    27: L(.3, S8(g8('seat_share'), t8('listen'), r8('seat_listen'))),
+    28: L(.3, S8(g8('seat'), t8('calm'), r8('seat_listen'))),
+    29: L(.3, S8(g8('seat'), t8('stand'), r8()))
+  });
+
+  /* ---------- 情境 9：開玩笑（S09_prank） ---------- */
+  var MS = [{ p: 'seat_tidy', x: .44 }], Q9 = [{ p: 'stand', x: .65 }], W9 = [{ p: 'stand', x: .77 }];
+  var NOTE_OFF = [{ p: '_', x: .408, y: .55, s: .04, v: 0, z: 950 }];
+  function S9(g, o) { o = o || {}; return { g: g, m: o.m || MS, q: o.q || Q9, w: o.w || W9, note: o.note || NOTE_OFF }; }
+  function g9(p, x, more) { return [{ p: p, x: x || .26 }].concat(more || []); }
+  var SAD = { m: [{ p: 'stand_sad', x: .43 }], q: [{ p: 'stop_palm', x: .65 }], w: [{ p: 'uneasy', x: .77 }] };
+  var FUN = { m: [{ p: 'stand_smile', x: .43 }], q: [{ p: 'smile', x: .65 }], w: [{ p: 'smile', x: .77 }] };
+  put(EP.prank, {
+    0: L([.1, .3], S9(g9('side')), 4500),
+    1: L(.15, S9(g9('look', .26, [{ t: 1600, p: 'note_grin' }]))),
+    2: L(.15, S9(g9('note_grin'))),
+    3: L(.15, S9([{ p: 'walk', x: [.24, .32], d: 1800, then: 'note_grin' }])),
+    4: L(.15, S9(g9('note_grin', .32, [{ t: 500, p: 'note_stick', x: .33 }, { t: 1700, p: 'laugh', x: .30 }]), { note: [{ p: '_', x: .408, y: .55, s: .04, v: 0, z: 950 }, { t: 1300, v: 1 }] })),
+    5: L(.2, S9(g9('laugh', .30), { m: [{ p: 'seat_turn', x: .44 }], w: [{ p: 'smile', x: .77 }] })),
+    6: L([.2, .3], S9(g9('laugh', .30), SAD), 2500),
+    7: L(.3, S9(g9('laugh', .30), SAD)),
+    13: L(.15, { g: g9('note_grin', .3, [{ t: 1500, p: 'front' }]) }),
+    14: L(.15, { g: g9('think', .3) }),
+    15: L(.15, { g: g9('think', .3) }),
+    16: L(.15, { g: g9('front', .3, [{ t: 1300, p: 'chair_reach' }]) }),
+    17: L(.15, { g: g9('invite', .3) }),
+    18: L(.15, { g: g9('invite', .3) }),
+    19: L([.1, .3], S9(g9('side')), 4500),
+    20: L(.15, S9(g9('note_grin', .3, [{ t: 1800, p: 'front' }]))),
+    21: L(.15, S9(g9('think', .3))),
+    22: L(.15, S9(g9('front', .3, [{ t: 800, p: 'chair_reach' }, { t: 2600, p: 'front' }]), { note: [{ p: '_', x: .47, y: .615, s: .03, v: 0 }, { t: 1500, v: 1 }] })),
+    23: L(.15, S9(g9('invite', .3), { m: [{ p: 'seat_tidy', x: .44 }, { t: 900, p: 'seat_turn' }] })),
+    24: L(.15, S9(g9('invite', .3), { m: [{ p: 'seat_turn', x: .44 }] })),
+    25: L(.15, S9(g9('invite', .3), { m: [{ p: 'seat_turn', x: .44 }] })),
+    26: L([.15, .3], S9(g9('laugh', .3), FUN), 3000),
+    27: L(.3, S9(g9('laugh', .3), FUN)),
+    28: L(.3, S9(g9('laugh', .3), FUN))
+  });
+
+  /* ---------- 情境 10：想交朋友（S10_friend） ---------- */
+  function r10(p, more) { return [{ p: p, x: .695, y: .85, s: .95 }].concat(more || []); }
+  function g10(p, x, more) { return [{ p: p, x: x || .50 }].concat(more || []); }
+  var IN = [{ p: 'walk', x: [.25, .50], d: 2600, then: 'side' }];
+  put(EP.friend, {
+    0: L([.2, .4], { r: r10('bench_read') }, 4500),
+    1: L([.25, .35], { g: IN, r: r10('bench_read') }, 2600),
+    2: L(.35, { g: g10('wave'), r: r10('bench_read') }),
+    3: L(.35, { g: g10('wait'), r: r10('bench_read') }),
+    4: L(.4, { g: [{ p: 'talk', x: .50 }, { t: 1300, p: 'walk', x: [.50, .58], d: 800, then: 'reach_book' }], r: r10('bench_read') }),
+    5: L(.4, { g: g10('reach_book', .58), r: r10('bench_surprise') }),
+    6: L(.4, { g: g10('sorry', .56), r: r10('bench_surprise') }),
+    7: L(.4, { g: g10('sorry', .56), r: r10('bench_surprise') }),
+    13: L(.35, { g: g10('look', .55), r: r10('bench_read') }),
+    14: L(.35, { g: [{ p: 'walk', x: [.55, .48], f: 1, d: 1400, then: 'wait' }, { t: 1400, f: 0 }], r: r10('bench_read') }),
+    16: L(.35, { g: g10('wave'), r: r10('bench_look') }),
+    17: L(.35, { g: g10('talk'), r: r10('bench_look') }),
+    18: L(.35, { g: g10('talk'), r: r10('bench_look') }),
+    19: L(.35, { g: g10('front'), r: r10('bench_read') }),
+    20: L(.35, { g: g10('front'), r: r10('bench_read') }),
+    21: L([.25, .35], { g: IN, r: r10('bench_read') }, 2600),
+    22: L(.35, { g: g10('wave'), r: r10('bench_read') }),
+    23: L(.35, { g: g10('wait'), r: r10('bench_read') }),
+    24: L(.35, { g: g10('wait'), r: r10('bench_read', [{ t: 1500, p: 'bench_look' }]) }),
+    25: L(.35, { g: g10('talk'), r: r10('bench_look') }),
+    26: L(.38, { g: g10('talk'), r: r10('bench_look') }),
+    27: L(.35, { g: g10('talk'), r: r10('bench_look') }),
+    28: L([.35, .4], { g: g10('talk'), r: r10('bench_look') }, 3000),
+    29: L(.35, { g: g10('talk'), r: r10('bench_read') }),
+    30: L(.35, { g: g10('talk', .50, [{ t: 2300, p: 'walk', x: [.50, .46], f: 1, d: 900, then: 'side' }]), r: r10('bench_read') }),
+    31: L([.35, .2], { g: g10('wave', .46, [{ f: 1 }]), m: [{ p: 'far_wave', x: .40, y: .615, s: .33 }], r: r10('bench_read') }, 1500),
+    32: L(.2, { g: g10('wave', .46, [{ f: 1 }]), m: [{ p: 'far_wave', x: .40, y: .615, s: .33 }], r: r10('bench_read') })
+  });
 })(window.EPISODES);

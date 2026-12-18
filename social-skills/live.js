@@ -3,10 +3,10 @@
    在 shot 裡寫 live: { bg: 背景名, cam: [起, 迄], cd: 鏡頭移動毫秒, a: { 角色: [關鍵格…] } }
    角色：g 喬治、t 老師、r 小如、q 小晴、m 阿明、w 大偉、mo 媽媽、d 爸爸、c 店員；道具用道具名（ball、box…）
    關鍵格：{ t: 第幾毫秒開始, p: 動作, x: 位置(0~1，整個寬背景), d: 移動毫秒, then: 走完換的動作,
-            f: 1 左右翻面, y: 腳的高度(0~1), s: 大小, arc: 移動時往上拋的高度, h: 道具高度 } */
+            f: 1 左右翻面, y: 腳的高度(0~1), s: 大小, arc: 移動時往上拋的高度, v: 0 藏起來／1 出現, z: 前後順序（數字大的在前面） } */
 (function () {
   var WHO = { g: 'le', t: 'tea', r: 'ru', q: 'qing', m: 'ming', w: 'wei', mo: 'mom', d: 'dad', c: 'clerk' };
-  var DEF = { S01_hall: { s: 1, y: .865 }, S02_call: { s: 1.18, y: .90 }, S03_oops: { s: 1.05, y: .845 }, S04_join: { s: .98, y: .875 }, S05_laugh: { s: 1.14, y: .89 }, S06_help: { s: 1.17, y: .905 }, S07_nose: { s: 1.17, y: .90 } };
+  var DEF = { S01_hall: { s: 1, y: .865 }, S02_call: { s: 1.18, y: .90 }, S03_oops: { s: 1.05, y: .845 }, S04_join: { s: .98, y: .875 }, S05_laugh: { s: 1.14, y: .89 }, S06_help: { s: 1.17, y: .905 }, S07_nose: { s: 1.17, y: .90 }, S08_share: { s: 1.2, y: .915 }, S09_prank: { s: 1.07, y: .885 }, S10_friend: { s: 1, y: .89 } };
   var FAST = { rush: 1, grab: 1 };
   var H = 0.72, FEET = 1480 / 1536;   // 角色圖高度（佔畫面高）、腳在圖裡的位置
   var L = { set: null, dir: '', el: null, world: null, bg: '', act: {}, cam: { from: 0, to: 0, t0: 0, d: 1 }, t0: 0, raf: 0 };
@@ -48,7 +48,7 @@
       A.keys = keys; A.ki = 0; A.el.hidden = false; A.mv = null;
       A.prop = !!P0.prop; A.p = f0.p; A.f = !!f0.f;
       A.y = f0.y != null ? f0.y : L.def.y; A.s = f0.s != null ? f0.s : (A.prop ? .12 : L.def.s);
-      A.x = Array.isArray(f0.x) ? f0.x[0] : f0.x; A.vis = f0.v == null ? true : !!f0.v;
+      A.x = Array.isArray(f0.x) ? f0.x[0] : f0.x; A.vis = f0.v == null ? true : !!f0.v; A.z = f0.z;
     });
     if (instant) {
       Object.keys(lv.a).forEach(function (k) { var A = L.act[k]; A.keys.forEach(function (kf) { apply(A, kf, now, true); }); A.ki = A.keys.length; });
@@ -103,7 +103,7 @@
       A.el.style.height = (h * 100) + '%';
       A.el.style.left = (A.x * 100) + '%';
       A.el.style.top = ((A.y - lift - h * feet) * 100) + '%';
-      A.el.style.zIndex = Math.round(A.y * 1000) + (A.prop ? 1 : 0);
+      A.el.style.zIndex = A.z != null ? A.z : Math.round(A.y * 1000) + (A.prop ? 1 : 0);
       A.el.style.transform = 'translateX(-50%) translateY(' + bob + '%)' + (A.f ? ' scaleX(-1)' : '') + ' scaleY(' + breathe.toFixed(4) + ')';
     });
     L.raf = requestAnimationFrame(loop);
