@@ -206,6 +206,10 @@
     .stage.ep .aframe img { transform: scale(1.02); transition: opacity .6s ease; }
     .stage.ep .sumcard { top: 5%; transform: rotate(.6deg); gap: .4em; padding: .8em 1.1em .9em; }
     .stage.ep .aframe img.on { animation: kb 7s ease-out forwards; }
+    .live { position: absolute; inset: 0; overflow: hidden; z-index: 1; background: #EFE6D6; }
+    .lworld { position: absolute; top: 0; left: 0; width: 150%; height: 100%; will-change: transform; }
+    .lbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spr { position: absolute; width: auto; pointer-events: none; transform-origin: 50% 96%; user-select: none; }
     @keyframes kb { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.09) translate(var(--kx, 0), var(--ky, 0)); } }
     .stage.memory .aframe { filter: sepia(.45) saturate(.75) brightness(.97); }
     .stage.memory::before { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(70, 50, 30, .38) 100%); }
@@ -1552,6 +1556,8 @@ function playClip(file, done) {
   var pr = a.play(); if (pr && pr.catch) pr.catch(end);
 }
 function say1(text, sex, done, who) {
+  window.SPEAKER = who || null;
+  var d0 = done; done = function () { if (window.SPEAKER === (who || null)) window.SPEAKER = null; if (d0) d0(); };
   var est = 600 + text.length * 260;
   var clip = who && window.VOICE_CLIPS && window.VOICE_CLIPS[who + '|' + text];
   if (state.tts && clip) { if ('speechSynthesis' in window) speechSynthesis.cancel(); playClip(clip, done); return; }
@@ -1578,7 +1584,7 @@ function speak(text, done, sex) { speakSeq([[text, sex || 'm']], done); }
 /* 語音念錯的詞：念的時候換成同音字（畫面上的字不變） */
 var SAY_FIX = [[/乾淨/g, '甘淨']];
 function fixSay(t) { SAY_FIX.forEach(function (f) { t = t.replace(f[0], f[1]); }); return t; }
-function stopAll() { sayTok++; if (clipAudio) { clipAudio.onended = clipAudio.onerror = null; clipAudio.pause(); } if (state.auto) { clearTimeout(state.auto.t); state.auto = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function stopAll() { window.SPEAKER = null; sayTok++; if (clipAudio) { clipAudio.onended = clipAudio.onerror = null; clipAudio.pause(); } if (state.auto) { clearTimeout(state.auto.t); state.auto = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 function storeChecks() { try { localStorage.setItem('le-rate', JSON.stringify(state.rate || {})); } catch (e) {} }
 try { state.rate = JSON.parse(localStorage.getItem('le-rate') || '{}') || {}; } catch (e) { state.rate = {}; }
 
@@ -2129,6 +2135,7 @@ function renderAct() {
 document.querySelectorAll('.tab').forEach(function (b) { b.onclick = function () { stopAll(); state.view = b.dataset.view; render(); }; });
 render();
 </script>
+<script src="live.js"></script>
 <script src="episodes-more.js"></script>
 <script src="episode.js"></script>
 </body>

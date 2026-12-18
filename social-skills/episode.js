@@ -201,6 +201,9 @@ function epShow(i, instant) {
     $('#phint').onclick = function () { $('#ph').hidden = false; epVoice([['nar', shot.pause.hint]]); };
     $('#pgo').onclick = function () { epClear(); EPS.i = i + 1; epPlay(); };
   }
+  /* 分層動畫（有素材的情境） */
+  if (shot.live && window.liveHas && liveHas(s)) { st._k = 'live'; liveShow(st, s, shot, instant); return; }
+  if (window.liveHide) liveHide(st);
   /* 畫格 */
   var key = shot.img.join(','), box = st.querySelector('.aframe');
   if (st._k === key && !instant) return;
@@ -218,6 +221,7 @@ function epShow(i, instant) {
 /* 這個鏡頭要做的事：念台詞、跟著深呼吸、一起說、討論暫停 */
 function epPerform(shot, done) {
   var minMs = shot.img.length * EP_IMG + 300, t0 = Date.now();
+  if (shot.live) { minMs = 900; Object.keys(shot.live.a).forEach(function (k) { shot.live.a[k].forEach(function (f) { minMs = Math.max(minMs, (f.t || 0) + (f.d || 0) + 500); }); }); }
   var finish = function () { epLater(done, Math.max(0, minMs - (Date.now() - t0))); };
   var lines = [];
   if (shot.cap) lines.push(['nar', shot.cap]);
