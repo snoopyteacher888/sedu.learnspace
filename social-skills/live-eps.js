@@ -412,4 +412,72 @@
     28: L([1, .45], S13(g13('thanks', .76, [{ t: 1500, p: 'keychain' }])), 3000),
     29: L(.45, S13(g13('keychain', .76)))
   });
+
+  /* ---------- 情境 14：手機不能玩（S14_phone）：家門口＋房間；牆只到膝蓋高 ---------- */
+  function L2(bg, cam, a, cd) { var o = L(cam, a, cd); o.bg = bg; return o; }
+  function mo(p, x, more) { return [{ p: p || 'stand', x: x || .615, y: .865, s: 1.1 }].concat(more || []); }
+  function g14(p, x, more) { return [{ p: p, x: x || .39 }].concat(more || []); }
+  var ROOM14 = { g: [{ p: 'bed_breathe', x: .25, y: .92, s: 1 }] };
+  put(EP.phone, {
+    0: L2('bg_door', [.0, .2], { g: [{ p: 'bag_walk', x: [.12, .39], d: 2600, then: 'bag' }], mo: mo() }, 3000),
+    1: L2('bg_door', .3, { g: g14('bag'), mo: mo() }),
+    2: L2('bg_door', .3, { g: g14('bag_reach'), mo: mo() }),
+    3: L2('bg_door', .3, { g: g14('bag'), mo: mo('stand', .615, [{ t: 1800, p: 'shake' }]) }),
+    4: L2('bg_door', .3, { g: g14('bag_angry', .39, [{ t: 1400, p: 'bag_stomp' }]), mo: mo('shake') }),
+    5: L2('bg_door', [.3, .15], { g: [{ p: 'bag_walk', x: [.39, .25], f: 1, d: 1300, then: 'bag_sit_wall' }, { t: 1300, f: 0, y: .90 }], mo: mo() }, 1500),
+    6: L2('bg_door', .15, { g: g14('bag_sit_wall', .25, [{ y: .90 }]), mo: mo('worried_reach', .55) }),
+    7: L2('bg_door', .15, { g: g14('bag_sad', .30), mo: mo('worried_reach', .55, [{ t: 1600, p: 'stand' }]) }),
+    8: L2('bg_door', .15, { g: g14('bag_sad', .30), mo: mo('stand', .55) }),
+    14: L2('bg_door', .3, { g: g14('bag_feel') }),
+    15: L2('bg_door', .3, { g: g14('bag_feel') }),
+    16: L2('bg_room', [.15, .0], ROOM14, 2500),
+    18: L2('bg_room', [.0, .25], { g: [{ p: 'walk', x: [.30, .62], d: 2600, then: 'room_stand' }] }, 3000),
+    19: L2('bg_door', .3, { g: g14('bag_feel'), mo: mo() }),
+    20: L2('bg_door', .3, { g: g14('bag'), mo: mo('nod') }),
+    21: L2('bg_door', [.0, .2], { g: [{ p: 'bag_walk', x: [.12, .39], d: 2600, then: 'bag' }], mo: mo() }, 3000),
+    22: L2('bg_door', .3, { g: g14('bag'), mo: mo() }),
+    23: L2('bg_door', .3, { g: g14('bag_angry', .39, [{ t: 1600, p: 'bag_breathe' }]), mo: mo() }),
+    24: L2('bg_door', .3, { g: g14('bag_feel'), mo: mo() }),
+    25: L2('bg_door', .3, { g: g14('bag_point'), mo: mo('stand', .615, [{ t: 2600, p: 'nod' }]) }),
+    26: L2('bg_room', [.1, .0], ROOM14, 3000),
+    27: L2('bg_door', .3, { g: g14('stand', .45), mo: mo() }),
+    28: L2('bg_door', .3, { g: g14('stand', .45, [{ t: 3800, p: 'nod' }]), mo: mo('crouch', .60) }),
+    29: L2('bg_door', [.3, .35], { mo: mo('pat_george', .52) }, 3000),
+    30: L2('bg_door', .35, { mo: mo('pat_george', .52) })
+  });
+
+  /* ---------- 情境 15：平板不能玩（S15_fire）：客廳＋房間；打火機只出現，不點火 ---------- */
+  function d15(p, x, more) { var sofa = /^sofa/.test(p || 'sofa'); return [{ p: p || 'sofa', x: x || .705, y: sofa ? .90 : .88, s: 1.08 }].concat(more || []); }
+  function g15(p, x, more) { return [{ p: p, x: x || .445 }].concat(more || []); }
+  var LIT = [{ p: '_', x: .345, y: .80, s: .045 }], NOLIT = [{ p: '_', x: .345, y: .80, s: .045, v: 0 }];
+  var BED15 = { g: [{ p: 'bed_breathe', x: .38, y: .90, s: .85 }] }, PIL15 = { g: [{ p: 'pillow', x: .52, y: .93, s: .9 }] };
+  function S15(g, d, lit) { var a = { d: d || d15(), lighter: lit || LIT }; if (g) a.g = g; return a; }
+  put(EP.fire, {
+    0: L2('bg_living', [.1, .3], S15(g15('stand')), 4500),
+    1: L2('bg_living', .3, S15(g15('reach'))),
+    2: L2('bg_living', .35, S15(g15('stand'), d15('sofa', .705, [{ t: 1800, p: 'sofa_shake' }]))),
+    3: L2('bg_living', .3, S15(g15('angry', .445, [{ t: 1500, p: 'stomp' }]), d15('sofa_shake'))),
+    4: L2('bg_living', [.3, .15], S15([{ p: 'walk', x: [.445, .40], f: 1, d: 1600, then: 'stand' }]), 1800),
+    5: L2('bg_living', .15, S15(g15('stand', .40, [{ f: 1 }, { t: 900, p: 'lighter', f: 0 }]), d15('sofa', .705, [{ t: 2000, p: 'sofa_shake' }]), [{ p: '_', x: .345, y: .80, s: .045 }, { t: 900, v: 0 }])),
+    6: L2('bg_living', .15, S15(g15('lighter', .40), [{ p: 'rush_take', x: [.70, .51], y: .88, s: 1.08, d: 900 }], NOLIT)),
+    7: L2('bg_living', .15, S15(g15('regret', .40), d15('hold_worried', .51), NOLIT)),
+    8: L2('bg_living', .15, S15(g15('regret', .40), d15('forehead', .51), NOLIT)),
+    14: L2('bg_living', .3, { g: g15('feel') }),
+    15: L2('bg_living', .3, { g: g15('feel') }),
+    16: L2('bg_room', [.4, .3], BED15, 2500),
+    18: L2('bg_room', .35, PIL15),
+    19: L2('bg_living', [.1, .25], S15([{ p: 'walk', x: [.20, .445], d: 2200, then: 'stand' }]), 2500),
+    20: L2('bg_living', .3, S15(g15('feel'), d15('sofa_nod'))),
+    21: L2('bg_living', .3, S15(g15('stand'), d15('sofa_nod'))),
+    22: L2('bg_living', [.1, .3], S15(g15('stand')), 4500),
+    23: L2('bg_living', .35, S15(g15('stand'), d15('sofa', .705, [{ t: 1800, p: 'sofa_shake' }]))),
+    24: L2('bg_living', .3, S15(g15('angry', .445, [{ t: 1600, p: 'stand' }]), d15('sofa_shake'))),
+    25: L2('bg_living', .3, S15(g15('feel'))),
+    26: L2('bg_living', .3, S15(g15('point_room'), d15('sofa', .705, [{ t: 2600, p: 'sofa_nod' }]))),
+    27: L2('bg_room', [.3, .35], PIL15, 3000),
+    28: L2('bg_living', .3, S15(g15('stand'))),
+    29: L2('bg_living', .3, S15(g15('stand', .445, [{ t: 4200, p: 'nod' }]), d15('crouch', .60))),
+    30: L2('bg_living', [.3, .35], S15(null, d15('pat_george', .52)), 3000),
+    31: L2('bg_living', .35, S15(null, d15('pat_george', .52)))
+  });
 })(window.EPISODES);
