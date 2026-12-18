@@ -17,7 +17,7 @@ window.EPISODES = window.EPISODES || {};
     tools: [['✋', '先停下來'], ['👀', '看一看旁邊有沒有路'], ['🙋', '說「請借過」'], ['⏳', '等一等'], ['🙇', '碰到人說對不起']],
     shots: [
       { ch: 0, img: [1], cap: '下課鐘響了，走廊上好熱鬧。', live: { cam: [.55, .62], cd: 5000, a: { m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
-      { ch: 0, img: [2, 3], cap: '喬治急著要去上廁所。', think: [['le', '好急好急！']], live: { cam: [.05, .3], cd: 4200, a: { g: [{ p: 'walk', x: [.06, .30], d: 4200, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
+      { ch: 0, img: [2, 3], cap: '喬治急著要去上廁所。', think: [['le', '好急好急！']], live: { cam: [.05, .3], cd: 4200, a: { g: [{ p: 'walk', x: .12, y: .975, s: 1.1 }, { t: 0, p: 'walk', x: .30, y: .865, s: 1, d: 4200, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 0, img: [4], say: [['qing', '阿明，你看我的新卡片！']], live: { cam: [.3, .42], cd: 3000, a: { g: [{ p: 'side', x: .30 }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 1, img: [5, 6], think: [['le', '他們擋住路了！']], live: { cam: [.42], a: { g: [{ p: 'walk', x: [.30, .36], d: 1300, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 1, img: [18], think: [['le', '衝過去就好了！']], live: { cam: [.42, .5], cd: 1600, a: { g: [{ p: 'side', x: .36 }, { t: 900, p: 'rush', x: [.36, .43], d: 650, then: 'side' }], m: [{ p: 'listen', x: .49 }, { t: 1500, p: 'hurt' }], q: [{ p: 'talk', x: .60 }, { t: 1500, p: 'turn' }] } } },
@@ -37,7 +37,7 @@ window.EPISODES = window.EPISODES || {};
       { ch: 3, img: [39], step: 3, mode: 'along', along: '請借過一下。', say: [['le', '我們一起說一次：']], live: { cam: [.4], a: { g: [{ p: 'ask', x: .48 }] } } },
       { ch: 3, img: [40], step: 4, say: [['le', '第四招：從旁邊走過去，不要碰到別人。']], live: { cam: [.4, .5], cd: 3600, a: { g: [{ p: 'front', x: .48 }, { t: 1200, p: 'walk', x: [.48, .63], d: 2200, then: 'front' }] } } },
       { ch: 3, img: [40], pause: { q: '在學校，還有哪些地方常常會有人擋路？', hint: '樓梯口、教室門口、洗手台、排隊拿午餐的時候……' }, live: { cam: [.5], a: { g: [{ p: 'front', x: .63 }] } } },
-      { ch: 4, img: [2, 3], cap: '我們再看一次。這一次，喬治用了四招。', live: { cam: [.05, .3], cd: 4200, a: { g: [{ p: 'walk', x: [.06, .30], d: 4200, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
+      { ch: 4, img: [2, 3], cap: '我們再看一次。這一次，喬治用了四招。', live: { cam: [.05, .3], cd: 4200, a: { g: [{ p: 'walk', x: .12, y: .975, s: 1.1 }, { t: 0, p: 'walk', x: .30, y: .865, s: 1, d: 4200, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 4, img: [4], say: [['qing', '阿明，你看我的新卡片！']], live: { cam: [.3, .42], cd: 3000, a: { g: [{ p: 'side', x: .30 }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 4, img: [5, 6, 7], think: [['le', '前面有人。停！']], live: { cam: [.42], a: { g: [{ p: 'walk', x: [.30, .36], d: 1300, then: 'side' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
       { ch: 4, img: [8, 9, 10], think: [['le', '看一看……旁邊有路。']], live: { cam: [.42], a: { g: [{ p: 'side', x: .36 }, { t: 700, p: 'look' }], m: [{ p: 'listen', x: .49 }], q: [{ p: 'talk', x: .60 }] } } },
