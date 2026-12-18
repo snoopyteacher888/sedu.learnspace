@@ -311,4 +311,105 @@
     31: L([.35, .2], { g: g10('wave', .46, [{ f: 1 }]), m: [{ p: 'far_wave', x: .40, y: .615, s: .33 }], r: r10('bench_read') }, 1500),
     32: L(.2, { g: g10('wave', .46, [{ f: 1 }]), m: [{ p: 'far_wave', x: .40, y: .615, s: .33 }], r: r10('bench_read') })
   });
+
+  /* ---------- 情境 11：老師在忙（S11_busy） ---------- */
+  function w11(p) { return [{ p: p || 'seat_work', x: .29, y: .875, s: 1.11 }]; }
+  function t11(p, more) { return [{ p: p || 'help', x: .39 }].concat(more || []); }
+  function g11(p, x, more) { return [{ p: p, x: x || .69 }].concat(more || []); }
+  function S11(g, t, w) { return { g: g, t: t || t11(), w: w || w11() }; }
+  function go11(x1) { return [{ p: 'sheet_walk', x: [.69, x1], f: 1, d: 1600, then: 'sheet_wait' }, { t: 1600, f: 0 }]; }
+  put(EP.busy, {
+    0: L([.1, .3], S11(g11('sheet_mark')), 4500),
+    1: L(.1, S11(g11('sheet_mark'))),
+    2: L([.35, .45], S11(g11('sheet_mark', .69, [{ t: 500, p: 'sheet_ask' }])), 1500),
+    3: L([.4, .25], S11([{ p: 'sheet_walk', x: [.69, .49], f: 1, d: 1800, then: 'sheet_tug' }, { t: 1800, f: 0 }]), 2000),
+    4: L(.2, S11(g11('sheet_tug', .49))),
+    5: L(.15, S11(g11('sheet_tug', .49), t11('turn'), w11('seat_stop'))),
+    6: L(.2, S11(g11('sheet_sad', .49), t11('turn'), w11('seat_stop'))),
+    7: L(.2, S11(g11('sheet_sad', .49), t11('turn'), w11('seat_stop'))),
+    13: L(.2, S11(g11('sheet_wait', .58))),
+    14: L(.2, S11(g11('sheet_wait', .58))),
+    16: L(.2, S11(g11('sheet_wait', .58, [{ t: 1200, p: 'sheet_mark' }]))),
+    17: L(.2, S11(g11('sheet_wait', .58), t11('help', [{ t: 1800, p: 'turn' }]))),
+    18: L(.2, S11(g11('sheet_ask', .58), t11('turn'))),
+    19: L(.2, S11(g11('sheet_ask', .58), t11('turn'))),
+    20: L(.2, S11(g11('sheet_ask', .58), t11('turn'))),
+    21: L([.1, .3], S11(g11('sheet_mark')), 4500),
+    22: L([.4, .25], S11(go11(.58)), 2000),
+    23: L(.25, S11(g11('sheet_wait', .58))),
+    24: L(.25, S11(g11('sheet_mark', .58))),
+    25: L(.15, S11(g11('sheet_wait', .58))),
+    26: L(.2, S11(g11('sheet_wait', .58), t11('turn'))),
+    27: L(.2, S11(g11('sheet_ask', .58), t11('turn'))),
+    28: L(.2, S11(g11('sheet_ask', .58), t11('turn'))),
+    29: L(.2, S11(g11('sheet_wait', .58), t11('turn')))
+  });
+
+  /* ---------- 情境 12：說實話（S12_truth） ---------- */
+  var KNEEL = [{ p: 'out_kneel', x: .32, y: .885, s: 1.14 }], TIN = [{ p: 'out_walk', x: [.08, .30], d: 2000, then: 'out_listen' }];
+  function w12(p, more) { return [{ p: p || 'stand', x: .68, y: .875, s: 1.15 }].concat(more || []); }
+  var RFAR = [{ p: 'far', x: .205, y: .645, s: .41 }], RNEAR = [{ p: 'explain', x: .40, y: .88, s: 1.1 }];
+  function S12(g, o) { o = o || {}; var a = { g: g, w: o.w || w12(), r: o.r || RFAR }; if (o.t) a.t = o.t; return a; }
+  function g12(p, more) { return [{ p: p, x: .52 }].concat(more || []); }
+  var PUSH = { w: w12('stand', [{ t: 900, p: 'step_back', x: [.68, .71], d: 500, then: 'upset' }]) };
+  put(EP.truth, {
+    0: L([.2, .38], S12(g12('frown')), 4500),
+    1: L(.38, S12(g12('frown'))),
+    2: L(.38, S12(g12('frown', [{ t: 600, p: 'push' }, { t: 1800, p: 'frown' }]), PUSH)),
+    3: L([.35, .25], S12(g12('silent'), { w: w12('upset', [{ x: .71 }]), t: TIN }), 2000),
+    4: L(.25, S12(g12('silent', [{ t: 800, p: 'look_hand' }]), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_listen', x: .30 }] })),
+    5: L(.25, S12(g12('blame'), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_listen', x: .30 }] })),
+    6: L(.25, S12(g12('silent'), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_listen', x: .30 }], r: RNEAR })),
+    7: L(.25, S12(g12('down'), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_listen', x: .30 }], r: [{ p: 'far', x: .40, y: .88, s: 1.1 }] })),
+    8: L(.25, S12(g12('down'), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_listen', x: .30 }], r: [{ p: 'far', x: .40, y: .88, s: 1.1 }] })),
+    14: L(.35, { g: g12('down', [{ t: 1500, p: 'silent' }]) }),
+    16: L(.35, { g: g12('admit') }),
+    17: L(.35, { g: g12('admit') }),
+    18: L(.35, { g: g12('bow_right') }),
+    19: L(.35, { g: g12('front') }),
+    20: L(.35, { g: g12('front') }),
+    21: L([.2, .38], S12(g12('frown', [{ t: 1400, p: 'push' }, { t: 2600, p: 'frown' }]), { w: w12('stand', [{ t: 1700, p: 'step_back', x: [.68, .71], d: 500, then: 'upset' }]) }), 3500),
+    22: L([.35, .25], S12(g12('silent'), { w: w12('upset', [{ x: .71 }]), t: [{ p: 'out_walk', x: [.08, .32], d: 2000, then: 'out_kneel', y: .885, s: 1.14 }] }), 2000),
+    23: L(.25, S12(g12('down', [{ t: 1500, p: 'breathe' }]), { w: w12('upset', [{ x: .71 }]), t: KNEEL })),
+    24: L(.25, S12(g12('admit'), { w: w12('upset', [{ x: .71 }]), t: KNEEL })),
+    25: L(.35, S12(g12('bow_right'), { w: w12('upset', [{ x: .71 }, { t: 1500, p: 'calm' }]), t: KNEEL })),
+    26: L([.25, .35], S12(g12('silent'), { w: w12('stand', [{ x: .71 }]), t: KNEEL }), 3000),
+    27: L(.35, S12(g12('ask'), { w: w12('calm', [{ x: .71 }]), t: KNEEL })),
+    28: L([.35, .25], S12(g12('front'), { w: w12('calm', [{ x: .71 }]), t: KNEEL }), 3500),
+    29: L(.25, S12(g12('front'), { w: w12('calm', [{ x: .71 }]), t: KNEEL }))
+  });
+
+  /* ---------- 情境 13：好想要（S13_shop） ---------- */
+  function t13(p, more) { return [{ p: p || 'shop', x: .32, y: .835, s: 1.03 }].concat(more || []); }
+  function c13(p, more) { return [{ p: p || 'stand', x: .89, y: .575, s: 1.01 }].concat(more || []); }
+  var R13 = [{ p: 'browse', x: .51, y: .72, s: .68 }];
+  function g13(p, x, more) { return [{ p: p, x: x || .58 }].concat(more || []); }
+  function S13(g, o) { o = o || {}; return { g: g, t: o.t || t13(), c: o.c || c13(), r: R13 }; }
+  put(EP.shop, {
+    0: L([.1, .3], S13(g13('front')), 4500),
+    1: L(.1, S13(g13('front'))),
+    2: L(.4, S13(g13('reach_shelf', .58, [{ t: 1000, p: 'keychain' }]))),
+    3: L(.4, S13(g13('keychain', .58, [{ t: 1800, p: 'look' }]))),
+    4: L(.4, S13(g13('pocket'))),
+    5: L([.45, 1], S13(g13('pocket'), { c: c13('remind') }), 1500),
+    6: L([.6, .25], S13(g13('pocket', .58, [{ t: 1000, p: 'reach_shelf' }, { t: 2200, p: 'sorry' }]), { t: t13('shop_palm') }), 2000),
+    7: L(.25, S13(g13('sorry'), { t: t13('shop_palm') })),
+    13: L(.45, { g: g13('keychain', .58, [{ t: 1500, p: 'front' }]) }),
+    14: L(.45, { g: g13('ask') }),
+    15: L(.45, { g: g13('ask') }),
+    16: L([.5, 1], { g: [{ p: 'walk', x: [.58, .76], d: 1500, then: 'pay' }], c: c13('take') }, 1600),
+    17: L(.45, { g: g13('wallet', .58, [{ t: 2000, p: 'reach_shelf' }]) }),
+    18: L(.45, { g: g13('front') }),
+    19: L([.1, .3], S13(g13('front')), 4500),
+    20: L(.4, S13(g13('reach_shelf', .58, [{ t: 1000, p: 'keychain' }]))),
+    21: L(.4, S13(g13('keychain'))),
+    22: L([.35, .2], S13([{ p: 'walk', x: [.58, .46], f: 1, d: 1000, then: 'show' }, { t: 1000, f: 0 }]), 1200),
+    23: L(.2, S13(g13('show', .46), { t: t13('shop', [{ t: 1600, p: 'shop_nod' }]) })),
+    24: L(.25, S13(g13('wallet', .46))),
+    25: L([.35, 1], S13([{ p: 'walk', x: [.46, .76], d: 1800, then: 'pay' }]), 2000),
+    26: L(1, S13(g13('pay', .76), { c: c13('take') })),
+    27: L(1, S13(g13('pay', .76, [{ t: 1300, p: 'thanks' }]), { c: c13('give') })),
+    28: L([1, .45], S13(g13('thanks', .76, [{ t: 1500, p: 'keychain' }])), 3000),
+    29: L(.45, S13(g13('keychain', .76)))
+  });
 })(window.EPISODES);

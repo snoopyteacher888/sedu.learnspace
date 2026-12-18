@@ -6,7 +6,7 @@
             f: 1 左右翻面, y: 腳的高度(0~1), s: 大小, arc: 移動時往上拋的高度, v: 0 藏起來／1 出現, z: 前後順序（數字大的在前面） } */
 (function () {
   var WHO = { g: 'le', t: 'tea', r: 'ru', q: 'qing', m: 'ming', w: 'wei', mo: 'mom', d: 'dad', c: 'clerk' };
-  var DEF = { S01_hall: { s: 1, y: .865 }, S02_call: { s: 1.18, y: .90 }, S03_oops: { s: 1.05, y: .845 }, S04_join: { s: .98, y: .875 }, S05_laugh: { s: 1.14, y: .89 }, S06_help: { s: 1.17, y: .905 }, S07_nose: { s: 1.17, y: .90 }, S08_share: { s: 1.2, y: .915 }, S09_prank: { s: 1.07, y: .885 }, S10_friend: { s: 1, y: .89 } };
+  var DEF = { S01_hall: { s: 1, y: .865 }, S02_call: { s: 1.18, y: .90 }, S03_oops: { s: 1.05, y: .845 }, S04_join: { s: .98, y: .875 }, S05_laugh: { s: 1.14, y: .89 }, S06_help: { s: 1.17, y: .905 }, S07_nose: { s: 1.17, y: .90 }, S08_share: { s: 1.2, y: .915 }, S09_prank: { s: 1.07, y: .885 }, S10_friend: { s: 1, y: .89 }, S11_busy: { s: 1.12, y: .88 }, S12_truth: { s: 1.13, y: .885 }, S13_shop: { s: 1.12, y: .89 } };
   var FAST = { rush: 1, grab: 1 };
   var H = 0.72, FEET = 1480 / 1536;   // 角色圖高度（佔畫面高）、腳在圖裡的位置
   var L = { set: null, dir: '', el: null, world: null, bg: '', act: {}, cam: { from: 0, to: 0, t0: 0, d: 1 }, t0: 0, raf: 0 };
