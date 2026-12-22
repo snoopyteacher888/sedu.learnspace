@@ -267,6 +267,12 @@
     ];
 
     var ALL = {};
+    /* 數學只顯示開放的學期（老師在數學網站 ⚙️ →「老師設定」選；沒選就照日期：2～7 月下學期） */
+    var MATH_SEM = (function () {
+      try { var v = localStorage.getItem('sedu:mathSem'); if (v === '1' || v === '2') return v; } catch (e) {}
+      var m = new Date().getMonth() + 1; return m >= 2 && m <= 7 ? '2' : '1';
+    })();
+    GROUPS.forEach(function (g) { g.items = g.items.filter(function (s) { return !/^math-\d/.test(s.id) || (/b$/.test(s.id) ? MATH_SEM === '2' : MATH_SEM === '1'); }); });
     GROUPS.forEach(function (g) { g.items.forEach(function (s) { ALL[s.id] = s; }); });
 
     function soft(hex) { // 卡片下方的淡色陰影
