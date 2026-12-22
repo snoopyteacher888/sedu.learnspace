@@ -208,13 +208,13 @@
   });
 
   /* ---- 上課時間：在上課鐘響前 20 分鐘內點都算準時；鐘響之後點算遲到 ---- */
-  var BELLS = ['8:00', '8:40', '9:30', '10:30', '11:20', '13:30', '15:15'], EARLY = 20;
+  var BELLS = ['8:00', '8:40', '9:30', '10:30', '11:20', '13:30', '15:15'], EARLY = 20, GRACE = 1;  // 鐘響前 20 分鐘到鐘響後 1 分鐘內都算準時
   function mins(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
   function clock(ms) { var x = new Date(ms); return x.getHours() + ':' + ('0' + x.getMinutes()).slice(-2); }
   function judge(ms) { // 回傳 {late:是否遲到, bell:哪一節, by:遲到幾分}
     var x = new Date(ms), m = x.getHours() * 60 + x.getMinutes() + x.getSeconds() / 60, B = BELLS.map(mins), i;
-    for (i = 0; i < B.length; i++) if (m <= B[i] && m >= B[i] - EARLY) return { late: false, bell: BELLS[i] };
-    for (i = B.length - 1; i >= 0; i--) if (m > B[i]) return { late: true, bell: BELLS[i], by: Math.ceil(m - B[i]) };
+    for (i = 0; i < B.length; i++) if (m <= B[i] + GRACE && m >= B[i] - EARLY) return { late: false, bell: BELLS[i] };
+    for (i = B.length - 1; i >= 0; i--) if (m > B[i] + GRACE) return { late: true, bell: BELLS[i], by: Math.ceil(m - B[i]) };
     return { late: false, bell: BELLS[0] };
   }
   function nowPeriod() {
