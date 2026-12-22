@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>跨年級競賽</title>
+  <link rel="stylesheet" href="../fonts/twkai/twkai.css">
+  <link rel="stylesheet" href="versus.css">
+</head>
+<body>
+  <main id="app">
+    <section id="setup">
+      <h1>🏆 跨年級競賽</h1>
+      <p class="tip">選兩個年級，再勾要比哪幾課</p>
+      <div class="sides" id="pickers"></div>
+      <p class="msg" id="setup-msg" role="status"></p>
+      <div class="actions"><button type="button" class="big" id="start" disabled>▶ 開始比賽</button></div>
+    </section>
+    <header id="board" class="board" hidden>
+      <div class="end red"><span class="puller red" id="puller-red"></span><span class="score red" id="label-red"></span></div>
+      <div class="mid"><span id="count"></span><div class="rope"><span class="line"></span><span class="knot" id="knot">🚩</span><span class="center"></span></div></div>
+      <div class="end blue"><span class="score blue" id="label-blue"></span><span class="puller blue" id="puller-blue"></span></div>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+    <!-- 兩個年級網站：開場時藏起來讀課次，比賽時左右並排 -->
+    <div class="sides stage" id="stage" hidden></div>
+  </main>
+  <script src="versus.js"></script>
+</body>
+</html>
