@@ -208,8 +208,18 @@
     .stage.ep .aframe img.on { animation: kb 7s ease-out forwards; }
     .live { position: absolute; inset: 0; overflow: hidden; z-index: 1; background: #EFE6D6; }
     .lworld { position: absolute; top: 0; left: 0; width: 150%; height: 100%; will-change: transform; }
-    .lbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(.7px) brightness(.8) saturate(.88); transition: filter .2s ease-out; }
     .spr { position: absolute; width: auto; pointer-events: none; transform-origin: 50% 96%; user-select: none; }
+    .lcam { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+    .lghost { z-index: 2; transition: opacity .28s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+    .lspot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .spr { transition: filter .25s ease-in-out; }
+    .spr.dim { filter: brightness(.72) saturate(.8); }
+    .spr.pdim { filter: brightness(.92); }
+    .spr.hero { filter: brightness(1.05) drop-shadow(0 0 1.2vmin rgba(255, 236, 190, .55)); }
+    .live.focus .lbg { filter: blur(1.2px) brightness(.5) saturate(.75); }
+    .live.focus .spr.dim { filter: brightness(.55) saturate(.7); }
+    .sfxtog { font-size: .9em; }
     @keyframes kb { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.09) translate(var(--kx, 0), var(--ky, 0)); } }
     .stage.memory .aframe { filter: sepia(.45) saturate(.75) brightness(.97); }
     .stage.memory::before { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(70, 50, 30, .38) 100%); }
@@ -2136,6 +2146,7 @@ document.querySelectorAll('.tab').forEach(function (b) { b.onclick = function ()
 render();
 </script>
 <script src="live-sets.js"></script>
+<script src="sfx.js"></script>
 <script src="live.js"></script>
 <script src="episodes-more.js"></script>
 <script src="episode.js"></script>

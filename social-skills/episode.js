@@ -96,7 +96,7 @@ var EP_IMG = 650;
 var EPS = { sc: -1, i: 0, playing: false, tok: 0, t: [], classroom: true, tab: 'video', level: 'b', task: 0, score: [], tries: 0, seq: [] };
 try { var cm = localStorage.getItem('ep-classroom'); if (cm !== null) EPS.classroom = cm === '1'; var lv = localStorage.getItem('ep-level'); if (lv) EPS.level = lv; } catch (e) {}
 function epData() { return SCENES[state.sc].ep; }
-function epClear() { EPS.tok++; EPS.t.forEach(clearTimeout); EPS.t = []; stopAll(); }
+function epClear() { EPS.tok++; EPS.t.forEach(clearTimeout); EPS.t = []; stopAll(); if (window.SFX) SFX.bed(false); }
 function epLater(fn, ms) { var tok = EPS.tok; EPS.t.push(setTimeout(function () { if (tok === EPS.tok) fn(); }, ms)); }
 function epVoice(list, done) {
   /* list：[角色, 文字]；nar＝旁白 */
@@ -139,7 +139,7 @@ function epVideo() {
     '<div class="chaps" id="chaps">' + ep.chapters.map(function (c, k) { return '<button data-ch="' + k + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
     '<div class="stage anim ep" id="stage"><div class="aframe"></div><span class="tag" id="tag"></span><span class="count" id="cnt"></span><div class="epprog"><i id="prog"></i></div></div>' +
     '<div class="row ctrl"><button class="btn" id="eprev">⏮ 上一段</button><button class="btn primary" id="eplay">▶ 播放</button><button class="btn" id="enext">下一段 ⏭</button>' +
-    '<span class="spacer"></span>' + rateCtl() + '<label class="tog"><input type="checkbox" id="ecm"' + (EPS.classroom ? ' checked' : '') + '> 課堂模式（討論點自動暫停）</label></div>' +
+    '<span class="spacer"></span>' + rateCtl() + '<label class="tog sfxtog"><input type="checkbox" id="esfx"' + (window.SFX && SFX.on ? ' checked' : '') + '> 🔊 音效</label><label class="tog"><input type="checkbox" id="ecm"' + (EPS.classroom ? ' checked' : '') + '> 課堂模式（討論點自動暫停）</label></div>' +
     '<section class="panel green" id="eppanel"><h3><span class="dot" style="background:var(--green)"></span><span style="flex:1">看影片</span></h3>' +
     (SCENES[state.sc].teacherNote ? '<p class="tnote">👩‍🏫 給老師：' + esc(SCENES[state.sc].teacherNote) + '</p>' : '') +
     '<p class="lead">影片約 3 分鐘。開著「課堂模式」，影片會在 4 個討論點停下來，讓大家說說看。看完後到「②小任務」。</p>' +
@@ -148,6 +148,7 @@ function epVideo() {
   $('#eplay').onclick = function () { if (EPS.playing) epPause(); else { if (EPS.i >= ep.shots.length - 1 && EPS.done) EPS.i = 0; epPlay(); } };
   $('#eprev').onclick = function () { epGo(epChapterStart(-1), EPS.playing); };
   $('#enext').onclick = function () { epGo(epChapterStart(1), EPS.playing); };
+  $('#esfx').onchange = function () { if (window.SFX) SFX.set(this.checked); };
   $('#ecm').onchange = function () { EPS.classroom = this.checked; try { localStorage.setItem('ep-classroom', this.checked ? '1' : '0'); } catch (e) {} };
   $('#totask').onclick = function () { epClear(); EPS.tab = 'tasks'; renderEpisode(); };
   EPS.playing = false; EPS.done = false;
@@ -160,11 +161,12 @@ function epChapterStart(dir) {
 }
 function epGo(i, play) { epClear(); EPS.i = i; EPS.done = false; if (play) epPlay(); else { EPS.playing = false; epShow(i, false); epBtn(); } }
 function epBtn() { var b = $('#eplay'); if (b) b.textContent = EPS.playing ? '⏸ 暫停' : (EPS.done ? '↺ 從頭播放' : '▶ 播放'); }
-function epPause() { epClear(); EPS.playing = false; epBtn(); }
-function epPlay() { EPS.playing = true; epBtn(); epRun(EPS.i); }
+function epPause() { epClear(); EPS.playing = false; epBtn(); if (window.SFX) SFX.bed(false); }
+function epPlay() { EPS.playing = true; epBtn(); if (window.SFX) SFX.bed(true); epRun(EPS.i); }
 function epRun(i) {
   var sh = epData().shots;
-  if (i >= sh.length) { EPS.playing = false; EPS.done = true; epBtn(); return; }
+  if (i >= sh.length) { EPS.playing = false; EPS.done = true; epBtn(); if (window.SFX) SFX.bed(false); return; }
+  if (window.SFX && i > 0 && sh[i].ch !== sh[EPS.i].ch) SFX.hit();
   EPS.i = i;
   var shot = sh[i];
   if (shot.pause && !EPS.classroom) { epRun(i + 1); return; }
@@ -227,7 +229,7 @@ function epPerform(shot, done) {
   if (shot.cap) lines.push(['nar', shot.cap]);
   (shot.say || []).forEach(function (b) { lines.push([b[0], b[1]]); });
   (shot.think || []).forEach(function (b) { lines.push([b[0], b[1]]); });
-  if (shot.pause) { EPS.playing = false; epBtn(); epVoice([['nar', '停一下，說說看。' + shot.pause.q]]); return; }
+  if (shot.pause) { EPS.playing = false; epBtn(); if (window.SFX) { SFX.bed(false); SFX.pop(); } epVoice([['nar', '停一下，說說看。' + shot.pause.q]]); return; }
   if (shot.mode === 'breathe') { epBreathe(shot.cycles || 3, done); return; }
   if (shot.mode === 'along') {
     epVoice(lines, function () {
