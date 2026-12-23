@@ -213,7 +213,7 @@
     .lcam { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
     .lghost { z-index: 2; transition: opacity .28s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
     .lspot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .stage.ep .cap.low { top: auto; bottom: 5%; }
+    .stage.ep .cap.low { top: auto; bottom: 1.6%; }
     .spr img { display: block; width: 100%; height: 100%; }
     .spr .fc { position: absolute; background-repeat: no-repeat; } .spr .fc[hidden] { display: none; }
     .spr .mk { position: absolute; width: calc(var(--mk) * 1.25); height: calc(var(--mk) * 1.25); } .spr .mk svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -2151,6 +2151,7 @@ document.querySelectorAll('.tab').forEach(function (b) { b.onclick = function ()
 render();
 </script>
 <script src="live-sets.js"></script>
+<script src="walk-sets.js"></script>
 <script src="sfx.js"></script>
 <script src="face-sets.js"></script>
 <script src="live.js"></script>
