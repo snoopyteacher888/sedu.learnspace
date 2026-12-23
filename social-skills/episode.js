@@ -181,7 +181,9 @@ function epShow(i, instant) {
   st.className = 'stage anim ep' + (shot.mode === 'memory' || shot.mode === 'split' ? ' memory' : '');
   st.querySelectorAll('.ov').forEach(function (x) { x.remove(); });
   var html = '';
-  if (shot.cap) html += '<div class="cap ov">' + esc(shot.cap) + '</div>';
+  /* 分層動畫裡只有旁白時，旁白放下面，才不會蓋住臉 */
+  var low = shot.live && !shot.mode && !shot.step && !(shot.say || []).length && !(shot.think || []).length;
+  if (shot.cap) html += '<div class="cap ov' + (low ? ' low' : '') + '">' + esc(shot.cap) + '</div>';
   var lines = (shot.say || []).map(function (b) { return '<p class="ln"><b>' + esc(s.cast[b[0]].name) + '</b>' + esc(b[1]) + '</p>'; })
     .concat((shot.think || []).map(function (b) { return '<p class="ln think"><b>' + esc(s.cast[b[0]].name) + '心裡想</b>' + esc(b[1]) + '</p>'; }));
   if (lines.length) html += '<div class="subs ov">' + lines.join('') + '</div>';

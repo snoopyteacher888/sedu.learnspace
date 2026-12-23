@@ -213,8 +213,13 @@
     .lcam { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
     .lghost { z-index: 2; transition: opacity .28s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
     .lspot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .stage.ep .cap.low { top: auto; bottom: 5%; }
+    .spr img { display: block; width: 100%; height: 100%; }
+    .spr .fc { position: absolute; background-repeat: no-repeat; } .spr .fc[hidden] { display: none; }
+    .spr .mk { position: absolute; width: calc(var(--mk) * 1.25); height: calc(var(--mk) * 1.25); } .spr .mk svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .stage.ep .pausecard { top: auto; bottom: 3%; transform: translateX(-50%); }
     .spr { transition: filter .25s ease-in-out; }
-    .spr.dim { filter: brightness(.72) saturate(.8); }
+    .spr.dim { filter: brightness(.82) saturate(.88); }
     .spr.pdim { filter: brightness(.92); }
     .spr.hero { filter: brightness(1.05) drop-shadow(0 0 1.2vmin rgba(255, 236, 190, .55)); }
     .live.focus .lbg { filter: blur(1.2px) brightness(.5) saturate(.75); }
@@ -2147,9 +2152,11 @@ render();
 </script>
 <script src="live-sets.js"></script>
 <script src="sfx.js"></script>
+<script src="face-sets.js"></script>
 <script src="live.js"></script>
 <script src="episodes-more.js"></script>
 <script src="episode.js"></script>
 <script src="live-eps.js"></script>
+<script src="live-face.js"></script>
 </body>
 </html>
